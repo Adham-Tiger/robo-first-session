@@ -1,0 +1,241 @@
+================ PAGE 1 ================
+--- PDFTOTEXT ---
+ROBOTECH
+
+--- OCR (TESSERACT) ---
+ROBOTECH
+
+SESSION 1
+
+INTRODUCTION TO FLUTTER
+
+================ PAGE 2 ================
+--- PDFTOTEXT ---
+Intro to mobile development
+Dart Basics
+
+--- OCR (TESSERACT) ---
+» Intro to mobile development
+» Dart Basics
+
+7 7
+
+================ PAGE 3 ================
+--- PDFTOTEXT ---
+--- OCR (TESSERACT) ---
+================ PAGE 4 ================
+--- PDFTOTEXT ---
+Mobile application development
+is the process of making software
+for smartphones, tablets and
+digital
+assistants,
+most
+commonly for the Android and
+iOS operating systems
+
+--- OCR (TESSERACT) ---
+Mobile application development
+is the process of making software
+for smartphones, tablets and
+digital assistants, most
+commonly for the Android and
+i0S operating systems
+
+_— NATIVE
+
+EGP 7 CROSS
+
+================ PAGE 5 ================
+--- PDFTOTEXT ---
+Native
+
+cross-platform
+
+This is before Flutter
+
+--- OCR (TESSERACT) ---
+\ /|
+1
+-
+
+cross-platform
+
+X
+X
+X
+Vv
+is is before Flu
+
+Native
+
+((-
+
+================ PAGE 6 ================
+--- PDFTOTEXT ---
+Native
+
+Flutter
+
+--- OCR (TESSERACT) ---
+================ PAGE 7 ================
+--- PDFTOTEXT ---
+Everything in Flutter is a Widget
+A widget is a key component of the user
+interface (UI) in Flutter
+
+WIDGETS EXAMPLE:
+
+TEXT
+
+ICON
+
+IMAGE
+
+--- OCR (TESSERACT) ---
+Everything in Flutter is a Widget
+
+A widget is a key component of the user
+interface (Ul) in Flutter
+
+WIDGETS EHAMPLE:
+
+================ PAGE 8 ================
+--- PDFTOTEXT ---
+--- OCR (TESSERACT) ---
+p 4 HOW FLUTTER ~~
+— ea WORHS
+
+Flutter Demo Home Page
+
+Flutter Inspector: .<4 B23) x
+(2) (0p) Hin = [1 Bord tions W
+
+Widgets Render Tree Performance
+
+UNO Janni4
+
+v MyApp
+v MaterialApp
+v MyHomePage
+v Scaffold
+You have pushed the button this many times \ Fv Center
+0 i v Column
+hh — Hl Text
+EB Text
+v AppBar
+Bl Text
+“wv FloatingActionButton
+ill Icon
+
+10303dsu| JoAN|4
+
+================ PAGE 9 ================
+--- PDFTOTEXT ---
+--- OCR (TESSERACT) ---
+================ PAGE 10 ================
+--- PDFTOTEXT ---
+Programming Statement :
+A statement is a single instruction that tells the computer what to do.
+Each statement is like one sentence in human language it must end properly and make
+sense.
+
+--- OCR (TESSERACT) ---
+— FIRST LINE OF CODE. =~ 4
+
+Programming Statement :
+
+A statement is a single instruction that tells the computer what to do.
+
+Each statement is like one sentence in human language it must end properly and make
+sense.
+
+print("Hello World!™);
+
+================ PAGE 11 ================
+--- PDFTOTEXT ---
+INT
+
+DOUBLE
+
+STRING
+
+BOOL
+
+INTEGER VALUES
+NO LARGER THAN
+32 BITS, VALUES
+CAN BE FROM -231
+31
+TO 2 .
+
+DECIMAL NUMBERS
+ITS VALUES
+DEPENDS ON THE
+PLACE OF DECIMAL
+POINT
+
+USED IN STORING
+WORDS OR
+SENTENCES WITH
+INFINITE LENGTH
+
+USED IN STORING
+FACTS OR DATA
+WITH TRUE OR
+FALSE VALUES
+
+--- OCR (TESSERACT) ---
+DOUBLE STRING BOOL
+
+================ PAGE 12 ================
+--- PDFTOTEXT ---
+OUR FAMOUS DATATYPES
+
+--- OCR (TESSERACT) ---
+OUR FAMOUS DATATYPES
+
+// OUR KNOWN DATATYPES
+String name  ="Shady";
+int age =20;
+
+double height 180.52;
+bool isMarried =false;
+
+================ PAGE 13 ================
+--- PDFTOTEXT ---
+--- OCR (TESSERACT) ---
+Run | Debug
+void main() {
+
+/ Declaring Values
+
+String schoolName = "Diamond School";
+
+String address = "New York 2140";
+
+/ Printing Values
+
+print ("School name is $schoolName and address is $address”);
+/concatentation
+
+print ("School name is" + schoolName + "and address is" + address);
+
+}
+
+================ PAGE 14 ================
+--- PDFTOTEXT ---
+❑ toLowerCase()
+❑ toUpperCase()
+❑ compareTo()
+❑ split()
+❑ substring()
+
+--- OCR (TESSERACT) ---
+QtoLowerCase()
+1 toUpperCase()
+1 compareTo()
+Qsplit()
+
+0 substring()
+

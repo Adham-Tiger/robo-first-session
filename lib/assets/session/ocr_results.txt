@@ -1,0 +1,132 @@
+=== PAGE 01 ===
+ROBOTECH
+
+SESSION 1
+
+INTRODUCTION TO
+
+=== PAGE 02 ===
+» Intro to mobile development
+» Dart Basics
+
+7 7
+
+=== PAGE 03 ===
+=== PAGE 04 ===
+Mobile application development
+is the process of making software
+for smartphones, tablets and
+digital assistants, most
+commonly for the Android and
+i0S operating systems
+
+_— NATIVE
+
+EGP 7 CROSS
+
+=== PAGE 05 ===
+\ /|
+1
+-
+
+cross-platform
+
+X
+X
+X
+Vv
+is is before Flu
+
+Native
+
+((-
+
+=== PAGE 06 ===
+=== PAGE 07 ===
+Everything in Flutter is a Widget
+
+A widget is a key component of the user
+interface (Ul) in Flutter
+
+WIDGETS EHAMPLE:
+
+=== PAGE 08 ===
+p 4 HOW FLUTTER ~~
+— ea WORHS
+
+Flutter Demo Home Page
+
+Flutter Inspector: .<4 B23) x
+(2) (0p) Hin = [1 Bord tions W
+
+Widgets Render Tree Performance
+
+UNO Janni4
+
+v MyApp
+v MaterialApp
+v MyHomePage
+v Scaffold
+You have pushed the button this many times \ Fv Center
+0 i v Column
+hh — Hl Text
+EB Text
+v AppBar
+Bl Text
+“wv FloatingActionButton
+ill Icon
+
+10303dsu| JoAN|4
+
+=== PAGE 09 ===
+=== PAGE 10 ===
+— FIRST LINE OF CODE. =~ 4
+
+Programming Statement :
+
+A statement is a single instruction that tells the computer what to do.
+
+Each statement is like one sentence in human language it must end properly and make
+sense.
+
+print("Hello World!™);
+
+=== PAGE 11 ===
+DOUBLE STRING BOOL
+
+=== PAGE 12 ===
+OUR FAMOUS DATATYPES
+
+// OUR KNOWN DATATYPES
+String name  ="Shady";
+int age =20;
+
+double height 180.52;
+bool isMarried =false;
+
+=== PAGE 13 ===
+Run | Debug
+void main() {
+
+/ Declaring Values
+
+String schoolName = "Diamond School";
+
+String address = "New York 2140";
+
+/ Printing Values
+
+print ("School name is $schoolName and address is $address”);
+/concatentation
+
+print ("School name is" + schoolName + "and address is" + address);
+
+}
+
+=== PAGE 14 ===
+toLowerCase()
+toUpperCase()
+compareTo()
+split()
+substring()
+

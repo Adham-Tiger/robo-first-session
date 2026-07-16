@@ -1,0 +1,81 @@
+ROBOTECH
+
+Intro to mobile development
+Dart Basics
+
+Mobile application development
+is the process of making software
+for smartphones, tablets and
+digital
+assistants,
+most
+commonly for the Android and
+iOS operating systems
+
+Native
+
+cross-platform
+
+This is before Flutter
+
+Native
+
+Flutter
+
+Everything in Flutter is a Widget
+A widget is a key component of the user
+interface (UI) in Flutter
+
+WIDGETS EXAMPLE:
+
+TEXT
+
+ICON
+
+IMAGE
+
+Programming Statement :
+A statement is a single instruction that tells the computer what to do.
+Each statement is like one sentence in human language it must end properly and make
+sense.
+
+INT
+
+DOUBLE
+
+STRING
+
+BOOL
+
+INTEGER VALUES
+NO LARGER THAN
+32 BITS, VALUES
+CAN BE FROM -231
+31
+TO 2 .
+
+DECIMAL NUMBERS
+ITS VALUES
+DEPENDS ON THE
+PLACE OF DECIMAL
+POINT
+
+USED IN STORING
+WORDS OR
+SENTENCES WITH
+INFINITE LENGTH
+
+USED IN STORING
+FACTS OR DATA
+WITH TRUE OR
+FALSE VALUES
+
+OUR FAMOUS DATATYPES
+
+❑ toLowerCase()
+❑ toUpperCase()
+❑ compareTo()
+❑ split()
+❑ substring()
+
+

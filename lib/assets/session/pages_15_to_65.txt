@@ -1,0 +1,134 @@
+To take user input, we use the stdin.readLineSync() function from the
+dart:io library.
+
+“How do we store and use multiple values together?”
+
+LIST :
+A List is like a box with many smaller boxes inside
+each box has a number (called index) and stores a value.
+
+SET
+A Set is like a List, but it doesn’t allow duplicate values
+and the order of items is not guaranteed.
+
+MAP
+A Map stores data as key–value pairs. Each key must be unique.
+It’s like a real-life dictionary:
+The word → key
+The meaning → value
+
+DYNAMIC
+WHEN TYPE IS
+UNKNOWN OR
+FLEXIBLE
+
+VALUE FIXED IN COMPILE TIME
+(MUST KNOW THIS VALUE ONCE DECLARE IT)
+
+VALUE FIXED IN RUNTIME TIME
+(CAN GIVE THE VALUE AFTER DECLARE IT)
+
+BOTH VALUES UNCHANGABLE AFTER DECLARE IT
+
+VAR IS USED TO DECLARE A VARIABLE WITHOUT SPECIFYING ITS DATA TYPE.
+DART WILL AUTOMATICALLY DETECT (INFER) THE TYPE FROM THE ASSIGNED VALUE.
+ONCE THE TYPE IS SET, IT CANNOT CHANGE LATER.
+
+VAR — TYPE IS FIXED AFTER ASSIGNMENT
+STILL TYPE-SAFE (CHECKED AT COMPILE-TIME).
+
+DYNAMIC — TYPE CAN CHANGE ANYTIME
+Type checking happens at runtime
+(can cause errors later).
+
+The late keyword tells Dart to initialize the variable later, not immediately.
+You promise Dart that you’ll assign a value before using it.
+
+The non-nullable variable 's'
+must be initialized.
+Try adding an initializer
+
+A VARIABLE DOES NOT CURRENTLY HOLD ANY
+MEANINGFUL VALUE OR DOES NOT REFER TO ANY
+OBJECT.
+
+Variables can’t be null unless you explicitly allow them.
+The compiler will warn you before running if you forget to handle null.
+
+1 - SAFE ACCESS ( ?. )
+Used when you’re not sure if a variable is null.
+It only accesses the property if the variable isn’t null.
+
+Hey Dart ,Do this only if it’s not null.
+
+2 - DEFAULT VALUE ( ?? )
+Used to provide a backup value if the variable is null.
+
+Hey Dart - If null, use this instead.
+
+3 - FORCE ACCESS ( ! )
+“I’m sure this isn’t null.” If you’re wrong
+
+→ Crash! 💥
+
+Hey Dart - “I promise it’s not null!” — but be careful
+
+😅
+
+“What if we want to repeat an action many times?”
+
+A function is a block of code that performs a specific task.
+It helps make your code organized, reusable, and easier to read.
+
+FUNCTION WITH RETURN VALUE
+
+SHORT WAY “ARROW FUNCTION”
+
+OPTIONAL PARAMETERS [ ]
+
+NAMED OPTIONAL PARAMETERS { }
+
+NAMED REQUIRED PARAMETERS { }
+
+NAMED WITH DEFAULT VALUE PARAMETERS { }
+
+It’s a way to run multiple tasks at the same time — without stopping
+the rest of the program
+
+⏳
+
+Doing tasks one by one, but not waiting for slow ones to finish.
+
+💡 In other words:
+
+“Don’t wait! Do other things while you’re waiting.”
+
+Because some tasks take time:
+Downloading data from the internet
+Reading files
+Waiting for a user action
+
+📂
+
+🌐
+
+⌛
+
+If we did these synchronously, the app would freeze
+
+❌
+
+→
+→
+→
+
+async Marks a function as asynchronous
+await Waits for a Future to finish “ stop and don’t excute next
+untill i finish”
+Future Represents a value that will come later
+
+‫‪ROBOTECH‬‬
+
+‫علٌم ينتفُع ِب ه‬
+
+
