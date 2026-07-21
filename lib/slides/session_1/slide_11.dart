@@ -17,44 +17,59 @@ class Slide11Datatypes extends StatelessWidget {
         children: [
           Text(
             "Click on a card to inspect the Data Type:",
-            style: GoogleFonts.outfit(fontSize: 16, color: AppTheme.textSecondary, fontWeight: FontWeight.bold),
+            style: GoogleFonts.outfit(
+              fontSize: 16,
+              color: AppTheme.textSecondary,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 32),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _buildTypeCard(
-                typeName: "int",
-                desc: "Integer values. Whole numbers with no decimal points.",
-                limit: "Values can be from -2^63 to 2^63 - 1.",
-                example: "int age = 20;",
-                color: AppTheme.neonCyan,
-              ),
-              const SizedBox(width: 20),
-              _buildTypeCard(
-                typeName: "double",
-                desc: "Decimal numbers. Floating-point values.",
-                limit: "Supports arbitrary decimals (64-bit precision).",
-                example: "double price = 99.95;",
-                color: AppTheme.neonPurple,
-              ),
-              const SizedBox(width: 20),
-              _buildTypeCard(
-                typeName: "String",
-                desc: "Stores text characters, words, sentences.",
-                limit: "Enclosed in single or double quotes.",
-                example: "String name = \"Shady\";",
-                color: AppTheme.neonOrange,
-              ),
-              const SizedBox(width: 20),
-              _buildTypeCard(
-                typeName: "bool",
-                desc: "Boolean flag representing facts/states.",
-                limit: "Can hold ONLY two values: true or false.",
-                example: "bool isCool = true;",
-                color: AppTheme.neonGreen,
-              ),
-            ],
+          Expanded(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: _buildTypeCard(
+                    typeName: "int",
+                    desc:
+                        "Integer values. Whole numbers with no decimal points.",
+                    limit: "Values can be from -2^63 to 2^63 - 1.",
+                    example: "int age = 20;",
+                    color: AppTheme.neonCyan,
+                  ),
+                ),
+                const SizedBox(width: 20),
+                Expanded(
+                  child: _buildTypeCard(
+                    typeName: "double",
+                    desc: "Decimal numbers. Floating-point values.",
+                    limit: "Supports arbitrary decimals (64-bit precision).",
+                    example: "double price = 99.95;",
+                    color: AppTheme.neonPurple,
+                  ),
+                ),
+                const SizedBox(width: 20),
+                Expanded(
+                  child: _buildTypeCard(
+                    typeName: "String",
+                    desc: "Stores text characters, words, sentences.",
+                    limit: "Enclosed in single or double quotes.",
+                    example: "String name = \"Shady\";",
+                    color: AppTheme.neonOrange,
+                  ),
+                ),
+                const SizedBox(width: 20),
+                Expanded(
+                  child: _buildTypeCard(
+                    typeName: "bool",
+                    desc: "Boolean flag representing facts/states.",
+                    limit: "Can hold ONLY two values: true or false.",
+                    example: "bool isCool = true;",
+                    color: AppTheme.neonGreen,
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -80,43 +95,45 @@ class Slide11Datatypes extends StatelessWidget {
             BoxShadow(color: color.withValues(alpha: 0.05), blurRadius: 15),
           ],
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.1),
-                shape: BoxShape.circle,
-              ),
-              child: Text(
-                typeName[0].toUpperCase() + typeName.substring(1),
-                style: GoogleFonts.outfit(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w900,
-                  color: color,
+        child: FittedBox(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: Text(
+                  typeName[0].toUpperCase() + typeName.substring(1),
+                  style: GoogleFonts.outfit(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w900,
+                    color: color,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 24),
-            Text(
-              typeName.toUpperCase(),
-              style: GoogleFonts.outfit(
-                fontSize: 28,
-                fontWeight: FontWeight.w900,
-                color: Colors.white,
+              const SizedBox(height: 24),
+              Text(
+                typeName.toUpperCase(),
+                style: GoogleFonts.outfit(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w900,
+                  color: Colors.white,
+                ),
               ),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              "Click to Flip",
-              style: GoogleFonts.outfit(
-                fontSize: 12,
-                color: AppTheme.textSecondary,
-                fontStyle: FontStyle.italic,
+              const SizedBox(height: 16),
+              Text(
+                "Click to Flip",
+                style: GoogleFonts.outfit(
+                  fontSize: 12,
+                  color: AppTheme.textSecondary,
+                  fontStyle: FontStyle.italic,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
       back: Container(
@@ -128,35 +145,60 @@ class Slide11Datatypes extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: color.withValues(alpha: 0.6), width: 2),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              typeName.toUpperCase(),
-              style: GoogleFonts.outfit(fontSize: 22, fontWeight: FontWeight.bold, color: color),
-            ),
-            const SizedBox(height: 12),
-            Text(desc, style: GoogleFonts.outfit(fontSize: 14, color: Colors.white)),
-            const SizedBox(height: 10),
-            Text(limit, style: GoogleFonts.outfit(fontSize: 12, color: AppTheme.textSecondary)),
-            const SizedBox(height: 20),
-            Divider(color: Colors.white24),
-            const SizedBox(height: 10),
-            Text("Declaration Example:", style: GoogleFonts.outfit(fontSize: 11, fontWeight: FontWeight.bold, color: color)),
-            const SizedBox(height: 6),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-              decoration: BoxDecoration(
-                color: Colors.black26,
-                borderRadius: BorderRadius.circular(4),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                typeName.toUpperCase(),
+                style: GoogleFonts.outfit(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  color: color,
+                ),
               ),
-              child: Text(
-                example,
-                style: GoogleFonts.firaCode(fontSize: 11, color: Colors.lightGreenAccent),
+              const SizedBox(height: 12),
+              Text(
+                desc,
+                style: GoogleFonts.outfit(fontSize: 14, color: Colors.white),
               ),
-            ),
-          ],
+              const SizedBox(height: 10),
+              Text(
+                limit,
+                style: GoogleFonts.outfit(
+                  fontSize: 12,
+                  color: AppTheme.textSecondary,
+                ),
+              ),
+              const SizedBox(height: 20),
+              Divider(color: Colors.white24),
+              const SizedBox(height: 10),
+              Text(
+                "Declaration Example:",
+                style: GoogleFonts.outfit(
+                  fontSize: 11,
+                  fontWeight: FontWeight.bold,
+                  color: color,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                decoration: BoxDecoration(
+                  color: Colors.black26,
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Text(
+                  example,
+                  style: GoogleFonts.firaCode(
+                    fontSize: 11,
+                    color: Colors.lightGreenAccent,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -168,17 +210,14 @@ class FlipCardWidget extends StatefulWidget {
   final Widget front;
   final Widget back;
 
-  const FlipCardWidget({
-    super.key,
-    required this.front,
-    required this.back,
-  });
+  const FlipCardWidget({super.key, required this.front, required this.back});
 
   @override
   State<FlipCardWidget> createState() => _FlipCardWidgetState();
 }
 
-class _FlipCardWidgetState extends State<FlipCardWidget> with SingleTickerProviderStateMixin {
+class _FlipCardWidgetState extends State<FlipCardWidget>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
   bool _isFront = true;
@@ -220,7 +259,7 @@ class _FlipCardWidgetState extends State<FlipCardWidget> with SingleTickerProvid
           final transform = Matrix4.identity()
             ..setEntry(3, 2, 0.001) // perspective
             ..rotateY(_animation.value * pi);
-          
+
           return Transform(
             transform: transform,
             alignment: Alignment.center,

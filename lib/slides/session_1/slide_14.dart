@@ -33,7 +33,9 @@ class _Slide14StringMethodsState extends State<Slide14StringMethods> {
           _codeSnippet = 'text.split(" ")';
           break;
         case 'substring':
-          _result = _inputVal.length > 8 ? _inputVal.substring(0, 8) : _inputVal;
+          _result = _inputVal.length > 8
+              ? _inputVal.substring(0, 8)
+              : _inputVal;
           _codeSnippet = 'text.substring(0, 8)';
           break;
         case 'compareTo':
@@ -59,53 +61,74 @@ class _Slide14StringMethodsState extends State<Slide14StringMethods> {
             flex: 5,
             child: Padding(
               padding: const EdgeInsets.only(right: 24.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    "Dart provides useful built-in methods to manipulate Strings. Edit the input text below:",
-                    style: GoogleFonts.outfit(fontSize: 16, color: AppTheme.textSecondary),
-                  ),
-                  const SizedBox(height: 16),
-                  
-                  // Text field
-                  TextField(
-                    controller: TextEditingController(text: _inputVal)..selection = TextSelection.collapsed(offset: _inputVal.length),
-                    style: GoogleFonts.outfit(fontSize: 16, fontWeight: FontWeight.bold),
-                    decoration: const InputDecoration(
-                      labelText: "Input String (text)",
-                      border: OutlineInputBorder(),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "Dart provides useful built-in methods to manipulate Strings. Edit the input text below:",
+                      style: GoogleFonts.outfit(
+                        fontSize: 16,
+                        color: AppTheme.textSecondary,
+                      ),
                     ),
-                    onChanged: (v) {
-                      setState(() {
-                        _inputVal = v;
-                      });
-                      _applyMethod(_activeMethod);
-                    },
-                  ),
-                  
-                  const SizedBox(height: 24),
-                  Text("Tap a method to apply to the String:", style: GoogleFonts.outfit(fontSize: 14, color: AppTheme.textSecondary, fontWeight: FontWeight.w500)),
-                  const SizedBox(height: 12),
-                  
-                  // Method Buttons
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 10,
-                    children: [
-                      _buildMethodButton("toLowerCase()", 'toLowerCase'),
-                      _buildMethodButton("toUpperCase()", 'toUpperCase'),
-                      _buildMethodButton("split(' ')", 'split'),
-                      _buildMethodButton("substring(0, 8)", 'substring'),
-                      _buildMethodButton("compareTo('Robotech')", 'compareTo'),
-                    ],
-                  ),
-                ],
+                    const SizedBox(height: 16),
+
+                    // Text field
+                    TextField(
+                      controller: TextEditingController(text: _inputVal)
+                        ..selection = TextSelection.collapsed(
+                          offset: _inputVal.length,
+                        ),
+                      style: GoogleFonts.outfit(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      decoration: const InputDecoration(
+                        labelText: "Input String (text)",
+                        border: OutlineInputBorder(),
+                      ),
+                      onChanged: (v) {
+                        setState(() {
+                          _inputVal = v;
+                        });
+                        _applyMethod(_activeMethod);
+                      },
+                    ),
+
+                    const SizedBox(height: 24),
+                    Text(
+                      "Tap a method to apply to the String:",
+                      style: GoogleFonts.outfit(
+                        fontSize: 14,
+                        color: AppTheme.textSecondary,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+
+                    // Method Buttons
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 10,
+                      children: [
+                        _buildMethodButton("toLowerCase()", 'toLowerCase'),
+                        _buildMethodButton("toUpperCase()", 'toUpperCase'),
+                        _buildMethodButton("split(' ')", 'split'),
+                        _buildMethodButton("substring(0, 8)", 'substring'),
+                        _buildMethodButton(
+                          "compareTo('Robotech')",
+                          'compareTo',
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
-          
+
           // Right side playground output
           Expanded(
             flex: 5,
@@ -116,42 +139,67 @@ class _Slide14StringMethodsState extends State<Slide14StringMethods> {
                 borderRadius: BorderRadius.circular(24),
                 border: Border.all(color: Colors.white10),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text("DART CODE EXECUTED:", style: GoogleFonts.outfit(color: AppTheme.neonCyan, fontSize: 12, fontWeight: FontWeight.bold, letterSpacing: 1.5)),
-                  const SizedBox(height: 8),
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: Colors.black38,
-                      borderRadius: BorderRadius.circular(8),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "DART CODE EXECUTED:",
+                      style: GoogleFonts.outfit(
+                        color: AppTheme.neonCyan,
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1.5,
+                      ),
                     ),
-                    child: Text(
-                      "String text = \"$_inputVal\";\nprint($_codeSnippet);",
-                      style: GoogleFonts.firaCode(fontSize: 13, color: Colors.yellowAccent),
+                    const SizedBox(height: 8),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Colors.black38,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        "String text = \"$_inputVal\";\nprint($_codeSnippet);",
+                        style: GoogleFonts.firaCode(
+                          fontSize: 13,
+                          color: Colors.yellowAccent,
+                        ),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 28),
-                  
-                  Text("CONSOLE RESULT:", style: GoogleFonts.outfit(color: AppTheme.neonPurple, fontSize: 12, fontWeight: FontWeight.bold, letterSpacing: 1.5)),
-                  const SizedBox(height: 8),
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: Colors.black,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: Colors.white12),
+                    const SizedBox(height: 28),
+
+                    Text(
+                      "CONSOLE RESULT:",
+                      style: GoogleFonts.outfit(
+                        color: AppTheme.neonPurple,
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1.5,
+                      ),
                     ),
-                    child: Text(
-                      _result,
-                      style: GoogleFonts.firaCode(fontSize: 15, color: Colors.lightGreenAccent, fontWeight: FontWeight.bold),
+                    const SizedBox(height: 8),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Colors.black,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: Colors.white12),
+                      ),
+                      child: Text(
+                        _result,
+                        style: GoogleFonts.firaCode(
+                          fontSize: 15,
+                          color: Colors.lightGreenAccent,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -167,10 +215,18 @@ class _Slide14StringMethodsState extends State<Slide14StringMethods> {
       style: OutlinedButton.styleFrom(
         foregroundColor: isSelected ? Colors.black : Colors.white,
         backgroundColor: isSelected ? AppTheme.neonCyan : Colors.transparent,
-        side: BorderSide(color: isSelected ? AppTheme.neonCyan : Colors.white24),
+        side: BorderSide(
+          color: isSelected ? AppTheme.neonCyan : Colors.white24,
+        ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
-      child: Text(label, style: GoogleFonts.firaCode(fontSize: 12, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal)),
+      child: Text(
+        label,
+        style: GoogleFonts.firaCode(
+          fontSize: 12,
+          fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+        ),
+      ),
     );
   }
 }

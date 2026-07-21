@@ -97,61 +97,77 @@ class _Slide28SortingGameState extends State<Slide28SortingGame> {
       action: ElevatedButton.icon(
         onPressed: _resetGame,
         icon: Icon(Icons.refresh, size: 16),
-        label: Text("Reset", style: GoogleFonts.outfit(fontWeight: FontWeight.bold)),
+        label: Text(
+          "Reset",
+          style: GoogleFonts.outfit(fontWeight: FontWeight.bold),
+        ),
         style: ElevatedButton.styleFrom(
           backgroundColor: AppTheme.neonPurple,
           foregroundColor: Colors.white,
         ),
       ),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                child: Text(
-                  "Instructions: Drag values into the correct boxes, or Tap a value and then tap its target box.",
-                  style: GoogleFonts.outfit(fontSize: 15, color: AppTheme.textSecondary),
-                ),
-              ),
-              Text(
-                "SCORE: $_score pts",
-                style: GoogleFonts.outfit(fontSize: 18, fontWeight: FontWeight.w900, color: AppTheme.neonOrange),
-              ),
-            ],
-          ),
-          const SizedBox(height: 20),
-          
-          // Remaining items list
-          Container(
-            height: 90,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.02),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.white10),
-            ),
-            child: Center(
-              child: gameWon
-                  ? Text(
-                      "🎉 CONGRATULATIONS! ALL VARIABLES DECLARED CORRECTLY! 🎉",
-                      style: GoogleFonts.outfit(color: AppTheme.neonGreen, fontSize: 18, fontWeight: FontWeight.bold),
-                    ).animate(onPlay: (c) => c.repeat()).shimmer(duration: 1200.ms)
-                  : Wrap(
-                      spacing: 12,
-                      children: _items
-                          .where((item) => !item.isPlaced)
-                          .map((item) => _buildDraggableChip(item))
-                          .toList(),
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    "Instructions: Drag values into the correct boxes, or Tap a value and then tap its target box.",
+                    style: GoogleFonts.outfit(
+                      fontSize: 15,
+                      color: AppTheme.textSecondary,
                     ),
+                  ),
+                ),
+                Text(
+                  "SCORE: $_score pts",
+                  style: GoogleFonts.outfit(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w900,
+                    color: AppTheme.neonOrange,
+                  ),
+                ),
+              ],
             ),
-          ),
-          
-          const SizedBox(height: 30),
-          
-          // Buckets (Drag Targets)
-          Expanded(
-            child: Row(
+            const SizedBox(height: 20),
+
+            // Remaining items list
+            Container(
+              height: 90,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.02),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: Colors.white10),
+              ),
+              child: Center(
+                child: gameWon
+                    ? Text(
+                            "🎉 CONGRATULATIONS! ALL VARIABLES DECLARED CORRECTLY! 🎉",
+                            style: GoogleFonts.outfit(
+                              color: AppTheme.neonGreen,
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          )
+                          .animate(onPlay: (c) => c.repeat())
+                          .shimmer(duration: 1200.ms)
+                    : Wrap(
+                        spacing: 12,
+                        children: _items
+                            .where((item) => !item.isPlaced)
+                            .map((item) => _buildDraggableChip(item))
+                            .toList(),
+                      ),
+              ),
+            ),
+
+            const SizedBox(height: 30),
+
+            // Buckets (Drag Targets)
+            Row(
               children: [
                 _buildBucket("int", AppTheme.neonCyan),
                 const SizedBox(width: 16),
@@ -162,15 +178,15 @@ class _Slide28SortingGameState extends State<Slide28SortingGame> {
                 _buildBucket("bool", AppTheme.neonGreen),
               ],
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 
   Widget _buildDraggableChip(_ItemData item) {
     final isSelected = _selectedChip == item.label;
-    
+
     final chipWidget = ActionChip(
       label: Text(
         item.label,
@@ -223,7 +239,9 @@ class _Slide28SortingGameState extends State<Slide28SortingGame> {
           return InkWell(
             onTap: isTargetSelected
                 ? () {
-                    final item = _items.firstWhere((element) => element.label == _selectedChip);
+                    final item = _items.firstWhere(
+                      (element) => element.label == _selectedChip,
+                    );
                     _handlePlacement(item.label, item.type, type);
                   }
                 : null,
@@ -233,9 +251,15 @@ class _Slide28SortingGameState extends State<Slide28SortingGame> {
               decoration: BoxDecoration(
                 color: isHovering
                     ? color.withValues(alpha: 0.15)
-                    : (isTargetSelected ? color.withValues(alpha: 0.04) : AppTheme.cardBg.withValues(alpha: 0.3)),
+                    : (isTargetSelected
+                          ? color.withValues(alpha: 0.04)
+                          : AppTheme.cardBg.withValues(alpha: 0.3)),
                 border: Border.all(
-                  color: isHovering ? color : (isTargetSelected ? color.withValues(alpha: 0.4) : Colors.white12),
+                  color: isHovering
+                      ? color
+                      : (isTargetSelected
+                            ? color.withValues(alpha: 0.4)
+                            : Colors.white12),
                   width: isHovering ? 2.5 : 1.5,
                 ),
                 borderRadius: BorderRadius.circular(20),
@@ -244,7 +268,7 @@ class _Slide28SortingGameState extends State<Slide28SortingGame> {
                         BoxShadow(
                           color: color.withValues(alpha: 0.15),
                           blurRadius: 15,
-                        )
+                        ),
                       ]
                     : [],
               ),
@@ -260,28 +284,36 @@ class _Slide28SortingGameState extends State<Slide28SortingGame> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  Expanded(
-                    child: Container(
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        color: Colors.black26,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      padding: const EdgeInsets.all(10),
-                      child: ListView.builder(
-                        itemCount: itemsInBucket.length,
-                        itemBuilder: (context, index) => Container(
-                          margin: const EdgeInsets.only(bottom: 8),
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                          decoration: BoxDecoration(
-                            color: color.withValues(alpha: 0.1),
-                            borderRadius: BorderRadius.circular(6),
-                            border: Border.all(color: color.withValues(alpha: 0.3)),
+                  Container(
+                    width: double.infinity,
+                    constraints: BoxConstraints(minHeight: 90),
+                    decoration: BoxDecoration(
+                      color: Colors.black26,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    padding: const EdgeInsets.all(10),
+                    child: ListView.builder(
+                      shrinkWrap: true,
+                      itemCount: itemsInBucket.length,
+                      itemBuilder: (context, index) => Container(
+                        margin: const EdgeInsets.only(bottom: 8),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: color.withValues(alpha: 0.1),
+                          borderRadius: BorderRadius.circular(6),
+                          border: Border.all(
+                            color: color.withValues(alpha: 0.3),
                           ),
-                          child: Center(
-                            child: Text(
-                              itemsInBucket[index],
-                              style: GoogleFonts.firaCode(fontSize: 14, fontWeight: FontWeight.bold),
+                        ),
+                        child: Center(
+                          child: Text(
+                            itemsInBucket[index],
+                            style: GoogleFonts.firaCode(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
                         ),

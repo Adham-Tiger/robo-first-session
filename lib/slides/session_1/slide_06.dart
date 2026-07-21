@@ -25,26 +25,32 @@ class _Slide6FlutterShiftState extends State<Slide6FlutterShift> {
           });
         },
         icon: Icon(_showComparison ? Icons.visibility_off : Icons.compare),
-        label: Text(_showComparison ? "Hide Comparison" : "Compare Architectures", style: GoogleFonts.outfit(fontWeight: FontWeight.bold)),
+        label: Text(
+          _showComparison ? "Hide Comparison" : "Compare Architectures",
+          style: GoogleFonts.outfit(fontWeight: FontWeight.bold),
+        ),
         style: ElevatedButton.styleFrom(
           backgroundColor: AppTheme.neonCyan,
           foregroundColor: Colors.black,
         ),
       ),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                "Unlike OEM bridges (React Native), Flutter bypasses OEM widgets and draws everything directly on its own Skia/Impeller canvas.",
-                style: GoogleFonts.outfit(fontSize: 16, color: AppTheme.textSecondary),
-              ),
-            ],
-          ),
-          const SizedBox(height: 24),
-          Expanded(
-            child: AnimatedSwitcher(
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "Unlike OEM bridges (React Native), Flutter bypasses OEM widgets and draws everything directly on its own Skia/Impeller canvas.",
+                  style: GoogleFonts.outfit(
+                    fontSize: 16,
+                    color: AppTheme.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            AnimatedSwitcher(
               duration: const Duration(milliseconds: 500),
               child: !_showComparison
                   ? _buildFlutterVisualizer()
@@ -57,8 +63,8 @@ class _Slide6FlutterShiftState extends State<Slide6FlutterShift> {
                       ],
                     ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -77,14 +83,24 @@ class _Slide6FlutterShiftState extends State<Slide6FlutterShift> {
         children: [
           Text(
             "Traditional Cross-Platform",
-            style: GoogleFonts.outfit(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white30),
+            style: GoogleFonts.outfit(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: Colors.white30,
+            ),
           ),
           const SizedBox(height: 20),
           _buildBox("JavaScript Code", AppTheme.neonPurple),
           Icon(Icons.arrow_downward, color: Colors.white30, size: 24),
-          _buildBox("OEM Bridge / JS Bridge\n(Slow communication bottleneck)", Colors.redAccent),
+          _buildBox(
+            "OEM Bridge / JS Bridge\n(Slow communication bottleneck)",
+            Colors.redAccent,
+          ),
           Icon(Icons.arrow_downward, color: Colors.white30, size: 24),
-          _buildBox("Native OEM Widgets\n(Platform dependent look)", AppTheme.neonCyan),
+          _buildBox(
+            "Native OEM Widgets\n(Platform dependent look)",
+            AppTheme.neonCyan,
+          ),
         ],
       ),
     );
@@ -102,7 +118,7 @@ class _Slide6FlutterShiftState extends State<Slide6FlutterShift> {
           BoxShadow(
             color: AppTheme.neonCyan.withValues(alpha: 0.02),
             blurRadius: 20,
-          )
+          ),
         ],
       ),
       child: Column(
@@ -110,14 +126,27 @@ class _Slide6FlutterShiftState extends State<Slide6FlutterShift> {
         children: [
           Text(
             "Flutter Engine Rendering Architecture",
-            style: GoogleFonts.outfit(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.neonCyan),
+            style: GoogleFonts.outfit(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: AppTheme.neonCyan,
+            ),
           ),
           const SizedBox(height: 20),
-          _buildBox("Dart App Code\n(Compiled directly to ARM)", AppTheme.neonPurple),
+          _buildBox(
+            "Dart App Code\n(Compiled directly to ARM)",
+            AppTheme.neonPurple,
+          ),
           Icon(Icons.arrow_downward, color: AppTheme.neonCyan, size: 24),
-          _buildBox("Skia / Impeller Graphic Engine\n(Draws pixels directly)", AppTheme.neonOrange),
+          _buildBox(
+            "Skia / Impeller Graphic Engine\n(Draws pixels directly)",
+            AppTheme.neonOrange,
+          ),
           Icon(Icons.arrow_downward, color: AppTheme.neonCyan, size: 24),
-          _buildBox("OpenGL / Vulkan GPU Canvas\n(Ultra smooth 60 - 120 FPS)", AppTheme.neonCyan),
+          _buildBox(
+            "OpenGL / Vulkan GPU Canvas\n(Ultra smooth 60 - 120 FPS)",
+            AppTheme.neonCyan,
+          ),
         ],
       ),
     );
@@ -133,10 +162,7 @@ class _Slide6FlutterShiftState extends State<Slide6FlutterShift> {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: color, width: 1.5),
         boxShadow: [
-          BoxShadow(
-            color: color.withValues(alpha: 0.1),
-            blurRadius: 10,
-          )
+          BoxShadow(color: color.withValues(alpha: 0.1), blurRadius: 10),
         ],
       ),
       child: Center(

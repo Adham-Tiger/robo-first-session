@@ -12,7 +12,7 @@ class Slide21Collections extends StatefulWidget {
 
 class _Slide21CollectionsState extends State<Slide21Collections> {
   String _activeTab = "list"; // list, set, map
-  
+
   // State for List Playground
   final List<String> _listItems = ["Alpha", "Beta", "Gamma"];
   final TextEditingController _listController = TextEditingController();
@@ -26,7 +26,7 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
   final Map<String, String> _mapItems = {
     "Flutter": "Cross-Platform Framework",
     "Dart": "Programming Language",
-    "RoboTech": "Tech Community",
+    "RoboTech": "Best Student Activity",
   };
   final TextEditingController _mapKeyController = TextEditingController();
   final TextEditingController _mapValController = TextEditingController();
@@ -44,7 +44,8 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
     if (text.isEmpty) return;
     setState(() {
       if (_setItems.contains(text)) {
-        _setError = "🚫 Duplicate '$text' blocked! Sets only allow unique values.";
+        _setError =
+            "🚫 Duplicate '$text' blocked! Sets only allow unique values.";
       } else {
         _setItems.add(text);
         _setError = null;
@@ -92,7 +93,7 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
             ],
           ),
           const SizedBox(height: 24),
-          
+
           Expanded(
             child: Row(
               children: [
@@ -101,14 +102,17 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
                   flex: 4,
                   child: Card(
                     color: AppTheme.cardBg.withValues(alpha: 0.4),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: Colors.white10)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      side: BorderSide(color: Colors.white10),
+                    ),
                     child: Padding(
                       padding: const EdgeInsets.all(24),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          _buildTabExplanation(),
-                        ],
+                      child: SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [_buildTabExplanation()],
+                        ),
                       ),
                     ),
                   ),
@@ -124,7 +128,9 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
                       side: BorderSide(
                         color: _activeTab == "list"
                             ? AppTheme.neonCyan.withValues(alpha: 0.3)
-                            : (_activeTab == "set" ? AppTheme.neonPurple.withValues(alpha: 0.3) : AppTheme.neonOrange.withValues(alpha: 0.3)),
+                            : (_activeTab == "set"
+                                  ? AppTheme.neonPurple.withValues(alpha: 0.3)
+                                  : AppTheme.neonOrange.withValues(alpha: 0.3)),
                       ),
                     ),
                     child: Padding(
@@ -152,11 +158,17 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
       style: ElevatedButton.styleFrom(
         backgroundColor: active ? color : AppTheme.cardBg,
         foregroundColor: active ? Colors.black : Colors.white,
-        side: BorderSide(color: active ? Colors.white : Colors.white12, width: 1.5),
+        side: BorderSide(
+          color: active ? Colors.white : Colors.white12,
+          width: 1.5,
+        ),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
       ),
-      child: Text(label, style: GoogleFonts.outfit(fontWeight: FontWeight.w900, fontSize: 16)),
+      child: Text(
+        label,
+        style: GoogleFonts.outfit(fontWeight: FontWeight.w900, fontSize: 16),
+      ),
     );
   }
 
@@ -166,12 +178,26 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text("LIST (Ordered Collection)", style: GoogleFonts.outfit(fontSize: 20, fontWeight: FontWeight.bold, color: AppTheme.neonCyan)),
+            Text(
+              "LIST (Ordered Collection)",
+              style: GoogleFonts.outfit(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: AppTheme.neonCyan,
+              ),
+            ),
             const SizedBox(height: 12),
-            Text("Like a box with many smaller numbered boxes inside. Each item has a numeric index starting from 0.",
-                style: GoogleFonts.outfit(color: AppTheme.textSecondary, fontSize: 15)),
+            Text(
+              "Like a box with many smaller numbered boxes inside. Each item has a numeric index starting from 0.",
+              style: GoogleFonts.outfit(
+                color: AppTheme.textSecondary,
+                fontSize: 15,
+              ),
+            ),
             const SizedBox(height: 16),
-            _buildCodeSnippet("List<String> list = ['Alpha', 'Beta'];\nprint(list[0]); // Output: Alpha\nlist.add('Gamma'); // Adds to end"),
+            _buildCodeSnippet(
+              "List<String> list = ['Alpha', 'Beta'];\nprint(list[0]); // Output: Alpha\nlist.add('Gamma'); // Adds to end",
+            ),
             const SizedBox(height: 16),
             _buildFeatureBadge("Allows duplicate values"),
             _buildFeatureBadge("Preserves insertion order"),
@@ -182,15 +208,31 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text("SET (Unique Collection)", style: GoogleFonts.outfit(fontSize: 20, fontWeight: FontWeight.bold, color: AppTheme.neonPurple)),
+            Text(
+              "SET (Unique Collection)",
+              style: GoogleFonts.outfit(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: AppTheme.neonPurple,
+              ),
+            ),
             const SizedBox(height: 12),
-            Text("Similar to a List, but it guarantees that duplicate values are blocked. Insertion order is not guaranteed.",
-                style: GoogleFonts.outfit(color: AppTheme.textSecondary, fontSize: 15)),
+            Text(
+              "Similar to a List, but it guarantees that duplicate values are blocked. Insertion order is not guaranteed.",
+              style: GoogleFonts.outfit(
+                color: AppTheme.textSecondary,
+                fontSize: 15,
+              ),
+            ),
             const SizedBox(height: 16),
-            _buildCodeSnippet("Set<String> unique = {'Android', 'iOS'};\nunique.add('Android'); // Blocked! No change\nprint(unique); // {'Android', 'iOS'}"),
+            _buildCodeSnippet(
+              "Set<String> unique = {'Android', 'iOS'};\nunique.add('Android'); // Blocked! No change\nprint(unique); // {'Android', 'iOS'}",
+            ),
             const SizedBox(height: 16),
             _buildFeatureBadge("NO duplicate elements allowed"),
-            _buildFeatureBadge("Highly optimized for membership checks (.contains)"),
+            _buildFeatureBadge(
+              "Highly optimized for membership checks (.contains)",
+            ),
           ],
         );
       case "map":
@@ -198,12 +240,26 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text("MAP (Key-Value Pairs)", style: GoogleFonts.outfit(fontSize: 20, fontWeight: FontWeight.bold, color: AppTheme.neonOrange)),
+            Text(
+              "MAP (Key-Value Pairs)",
+              style: GoogleFonts.outfit(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: AppTheme.neonOrange,
+              ),
+            ),
             const SizedBox(height: 12),
-            Text("Stores data as key-value pairs. Keys must be unique, values can be duplicates. Like a dictionary lookup.",
-                style: GoogleFonts.outfit(color: AppTheme.textSecondary, fontSize: 15)),
+            Text(
+              "Stores data as key-value pairs. Keys must be unique, values can be duplicates. Like a dictionary lookup.",
+              style: GoogleFonts.outfit(
+                color: AppTheme.textSecondary,
+                fontSize: 15,
+              ),
+            ),
             const SizedBox(height: 16),
-            _buildCodeSnippet("Map<String, String> map = {\n  'Dart': 'Language',\n  'Flutter': 'Framework'\n};\nprint(map['Dart']); // Output: Language"),
+            _buildCodeSnippet(
+              "Map<String, String> map = {\n  'Dart': 'Programming Language',\n  'Flutter': 'Cross-Platform Framework'\n};\nprint(map['Dart']); // Output: Language \nmap[\"RoboTech\"] = Best Student Activity;",
+            ),
             const SizedBox(height: 16),
             _buildFeatureBadge("Keys must be completely unique"),
             _buildFeatureBadge("Keys map to exact values"),
@@ -221,7 +277,14 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: Colors.white10),
       ),
-      child: Text(code, style: GoogleFonts.firaCode(fontSize: 13, height: 1.4, color: Colors.white70)),
+      child: Text(
+        code,
+        style: GoogleFonts.firaCode(
+          fontSize: 13,
+          height: 1.4,
+          color: Colors.white70,
+        ),
+      ),
     );
   }
 
@@ -230,9 +293,23 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
       padding: const EdgeInsets.only(top: 8),
       child: Row(
         children: [
-          Icon(Icons.check_circle_outline, size: 16, color: _activeTab == "list" ? AppTheme.neonCyan : (_activeTab == "set" ? AppTheme.neonPurple : AppTheme.neonOrange)),
+          Icon(
+            Icons.check_circle_outline,
+            size: 16,
+            color: _activeTab == "list"
+                ? AppTheme.neonCyan
+                : (_activeTab == "set"
+                      ? AppTheme.neonPurple
+                      : AppTheme.neonOrange),
+          ),
           const SizedBox(width: 8),
-          Text(text, style: GoogleFonts.outfit(fontSize: 14, color: AppTheme.textPrimary)),
+          Text(
+            text,
+            style: GoogleFonts.outfit(
+              fontSize: 14,
+              color: AppTheme.textPrimary,
+            ),
+          ),
         ],
       ),
     );
@@ -243,7 +320,13 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("List Playground", style: GoogleFonts.outfit(fontSize: 18, fontWeight: FontWeight.bold)),
+          Text(
+            "List Playground",
+            style: GoogleFonts.outfit(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           const SizedBox(height: 16),
           // List input
           Row(
@@ -251,18 +334,26 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
               Expanded(
                 child: TextField(
                   controller: _listController,
-                  style: GoogleFonts.firaCode(color: AppTheme.textPrimary, fontSize: 14),
+                  style: GoogleFonts.firaCode(
+                    color: AppTheme.textPrimary,
+                    fontSize: 14,
+                  ),
                   decoration: InputDecoration(
                     isDense: true,
                     hintText: "Type item to add...",
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                   ),
                 ),
               ),
               const SizedBox(width: 12),
               ElevatedButton(
                 onPressed: _addToList,
-                style: ElevatedButton.styleFrom(backgroundColor: AppTheme.neonCyan, foregroundColor: Colors.black),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppTheme.neonCyan,
+                  foregroundColor: Colors.black,
+                ),
                 child: const Text("ADD"),
               ),
             ],
@@ -274,17 +365,34 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
               itemCount: _listItems.length,
               itemBuilder: (context, index) => Container(
                 margin: const EdgeInsets.only(bottom: 8),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   color: AppTheme.neonCyan.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: AppTheme.neonCyan.withValues(alpha: 0.2)),
+                  border: Border.all(
+                    color: AppTheme.neonCyan.withValues(alpha: 0.2),
+                  ),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text("Index [$index]", style: GoogleFonts.firaCode(color: AppTheme.neonCyan, fontWeight: FontWeight.bold)),
-                    Text(_listItems[index], style: GoogleFonts.outfit(color: AppTheme.textPrimary, fontSize: 16)),
+                    Text(
+                      "Index [$index]",
+                      style: GoogleFonts.firaCode(
+                        color: AppTheme.neonCyan,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      _listItems[index],
+                      style: GoogleFonts.outfit(
+                        color: AppTheme.textPrimary,
+                        fontSize: 16,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -296,7 +404,13 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("Set Playground", style: GoogleFonts.outfit(fontSize: 18, fontWeight: FontWeight.bold)),
+          Text(
+            "Set Playground",
+            style: GoogleFonts.outfit(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           const SizedBox(height: 16),
           // Set Input
           Row(
@@ -304,25 +418,40 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
               Expanded(
                 child: TextField(
                   controller: _setController,
-                  style: GoogleFonts.firaCode(color: AppTheme.textPrimary, fontSize: 14),
+                  style: GoogleFonts.firaCode(
+                    color: AppTheme.textPrimary,
+                    fontSize: 14,
+                  ),
                   decoration: InputDecoration(
                     isDense: true,
                     hintText: "Type unique item...",
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                   ),
                 ),
               ),
               const SizedBox(width: 12),
               ElevatedButton(
                 onPressed: _addToSet,
-                style: ElevatedButton.styleFrom(backgroundColor: AppTheme.neonPurple, foregroundColor: Colors.white),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppTheme.neonPurple,
+                  foregroundColor: Colors.white,
+                ),
                 child: const Text("ADD"),
               ),
             ],
           ),
           if (_setError != null) ...[
             const SizedBox(height: 8),
-            Text(_setError!, style: GoogleFonts.outfit(color: Colors.redAccent, fontSize: 13, fontWeight: FontWeight.bold)),
+            Text(
+              _setError!,
+              style: GoogleFonts.outfit(
+                color: Colors.redAccent,
+                fontSize: 13,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ],
           const SizedBox(height: 16),
           // Set items grid
@@ -331,15 +460,30 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
               child: Wrap(
                 spacing: 12,
                 runSpacing: 12,
-                children: _setItems.map((item) => Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  decoration: BoxDecoration(
-                    color: AppTheme.neonPurple.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: AppTheme.neonPurple.withValues(alpha: 0.3)),
-                  ),
-                  child: Text(item, style: GoogleFonts.outfit(color: AppTheme.textPrimary, fontSize: 15)),
-                )).toList(),
+                children: _setItems
+                    .map(
+                      (item) => Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 10,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppTheme.neonPurple.withValues(alpha: 0.1),
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                            color: AppTheme.neonPurple.withValues(alpha: 0.3),
+                          ),
+                        ),
+                        child: Text(
+                          item,
+                          style: GoogleFonts.outfit(
+                            color: AppTheme.textPrimary,
+                            fontSize: 15,
+                          ),
+                        ),
+                      ),
+                    )
+                    .toList(),
               ),
             ),
           ),
@@ -349,7 +493,13 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("Map Playground", style: GoogleFonts.outfit(fontSize: 18, fontWeight: FontWeight.bold)),
+          Text(
+            "Map Playground",
+            style: GoogleFonts.outfit(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           const SizedBox(height: 12),
           // Map inputs
           Row(
@@ -357,11 +507,16 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
               Expanded(
                 child: TextField(
                   controller: _mapKeyController,
-                  style: GoogleFonts.firaCode(color: AppTheme.textPrimary, fontSize: 13),
+                  style: GoogleFonts.firaCode(
+                    color: AppTheme.textPrimary,
+                    fontSize: 13,
+                  ),
                   decoration: InputDecoration(
                     isDense: true,
                     hintText: "Key",
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                   ),
                 ),
               ),
@@ -369,18 +524,26 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
               Expanded(
                 child: TextField(
                   controller: _mapValController,
-                  style: GoogleFonts.firaCode(color: AppTheme.textPrimary, fontSize: 13),
+                  style: GoogleFonts.firaCode(
+                    color: AppTheme.textPrimary,
+                    fontSize: 13,
+                  ),
                   decoration: InputDecoration(
                     isDense: true,
                     hintText: "Value",
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                   ),
                 ),
               ),
               const SizedBox(width: 8),
               ElevatedButton(
                 onPressed: _addToMap,
-                style: ElevatedButton.styleFrom(backgroundColor: AppTheme.neonOrange, foregroundColor: Colors.black),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppTheme.neonOrange,
+                  foregroundColor: Colors.black,
+                ),
                 child: const Text("PUT"),
               ),
             ],
@@ -395,21 +558,43 @@ class _Slide21CollectionsState extends State<Slide21Collections> {
                 final val = _mapItems[key]!;
                 return Container(
                   margin: const EdgeInsets.only(bottom: 8),
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
+                  ),
                   decoration: BoxDecoration(
                     color: AppTheme.neonOrange.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: AppTheme.neonOrange.withValues(alpha: 0.2)),
+                    border: Border.all(
+                      color: AppTheme.neonOrange.withValues(alpha: 0.2),
+                    ),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(key, style: GoogleFonts.firaCode(color: AppTheme.neonOrange, fontWeight: FontWeight.bold)),
-                      Icon(Icons.arrow_forward_ios, size: 12, color: AppTheme.textSecondary.withValues(alpha: 0.4)),
+                      Text(
+                        key,
+                        style: GoogleFonts.firaCode(
+                          color: AppTheme.neonOrange,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Icon(
+                        Icons.arrow_forward_ios,
+                        size: 12,
+                        color: AppTheme.textSecondary.withValues(alpha: 0.4),
+                      ),
                       Expanded(
                         child: Align(
                           alignment: Alignment.centerRight,
-                          child: Text(val, style: GoogleFonts.outfit(color: AppTheme.textPrimary, fontSize: 15), overflow: TextOverflow.ellipsis),
+                          child: Text(
+                            val,
+                            style: GoogleFonts.outfit(
+                              color: AppTheme.textPrimary,
+                              fontSize: 15,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                       ),
                     ],

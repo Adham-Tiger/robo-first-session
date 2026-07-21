@@ -21,27 +21,19 @@ class SlideBase extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
-        gradient: AppTheme.backgroundGradient,
-      ),
+      decoration: BoxDecoration(gradient: AppTheme.backgroundGradient),
       child: Stack(
         children: [
           // Starry Space Background
-          Positioned.fill(
-            child: CustomPaint(
-              painter: StarrySkyPainter(),
-            ),
-          ),
-          
+          Positioned.fill(child: CustomPaint(painter: StarrySkyPainter())),
+
           // Perspective grid
           Positioned.fill(
             child: CustomPaint(
-              painter: PerspectiveGridPainter(
-                gridColor: AppTheme.neonPurple,
-              ),
+              painter: PerspectiveGridPainter(gridColor: AppTheme.neonPurple),
             ),
           ),
-          
+
           // Background glowing particles / abstract shapes
           Positioned(
             top: -100,
@@ -83,107 +75,122 @@ class SlideBase extends StatelessWidget {
               ),
             ),
           ),
-          
+
           // Main Content
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 40.0, vertical: 24.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Slide Header
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          if (subtitle != null) ...[
-                            Text(
-                              subtitle!.toUpperCase(),
-                              style: GoogleFonts.outfit(
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                                color: AppTheme.neonCyan,
-                                letterSpacing: 2.0,
-                              ),
-                            ).animate().fadeIn(duration: 300.ms).slideX(begin: -0.2),
-                            const SizedBox(height: 4),
-                          ],
-                          Text(
-                            title,
-                            style: GoogleFonts.outfit(
-                              fontSize: 36,
-                              fontWeight: FontWeight.bold,
-                              color: AppTheme.textPrimary,
-                              shadows: AppTheme.isDarkMode.value
-                                  ? [
-                                      Shadow(
-                                        color: AppTheme.neonCyan.withValues(alpha: 0.3),
-                                        blurRadius: 10,
-                                      )
-                                    ]
-                                  : [],
-                            ),
-                          ).animate().fadeIn(duration: 400.ms).slideX(begin: -0.1),
-                        ],
-                      ),
-                      if (action != null)
-                        action!.animate().fadeIn(duration: 400.ms)
-                      else
-                        // Logo Branding
-                        Row(
+            child: Center(
+              child: Container(
+                constraints: const BoxConstraints(maxWidth: 1200),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 40.0,
+                  vertical: 24.0,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    // Slide Header
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(
-                                  color: AppTheme.neonCyan.withValues(alpha: 0.3),
-                                  width: 1.5,
-                                ),
-                                boxShadow: AppTheme.isDarkMode.value
-                                    ? [
-                                        BoxShadow(
-                                          color: AppTheme.neonCyan.withValues(alpha: 0.15),
-                                          blurRadius: 6,
-                                        ),
-                                      ]
-                                    : [],
-                              ),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(6),
-                                child: Image.asset(
-                                  'lib/assets/RoboTech Logo.jpg',
-                                  height: 38,
-                                  fit: BoxFit.contain,
-                                ),
-                              ),
-                            ),
+                            if (subtitle != null) ...[
+                              Text(
+                                    subtitle!.toUpperCase(),
+                                    style: GoogleFonts.outfit(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold,
+                                      color: AppTheme.neonCyan,
+                                      letterSpacing: 2.0,
+                                    ),
+                                  )
+                                  .animate()
+                                  .fadeIn(duration: 300.ms)
+                                  .slideX(begin: -0.2),
+                              const SizedBox(height: 4),
+                            ],
+                            Text(
+                                  title,
+                                  style: GoogleFonts.outfit(
+                                    fontSize: 34,
+                                    fontWeight: FontWeight.bold,
+                                    color: AppTheme.textPrimary,
+                                    shadows: AppTheme.isDarkMode.value
+                                        ? [
+                                            Shadow(
+                                              color: AppTheme.neonCyan
+                                                  .withValues(alpha: 0.3),
+                                              blurRadius: 10,
+                                            ),
+                                          ]
+                                        : [],
+                                  ),
+                                )
+                                .animate()
+                                .fadeIn(duration: 400.ms)
+                                .slideX(begin: -0.1),
                           ],
                         ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Container(
-                    height: 2,
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          AppTheme.neonCyan,
-                          AppTheme.neonPurple.withValues(alpha: 0.5),
-                          Colors.transparent
-                        ],
+                        if (action != null)
+                          action!.animate().fadeIn(duration: 400.ms)
+                        else
+                          // Logo Branding
+                          Row(
+                            children: [
+                              Container(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(
+                                    color: AppTheme.neonCyan.withValues(
+                                      alpha: 0.3,
+                                    ),
+                                    width: 1.5,
+                                  ),
+                                  boxShadow: AppTheme.isDarkMode.value
+                                      ? [
+                                          BoxShadow(
+                                            color: AppTheme.neonCyan.withValues(
+                                              alpha: 0.15,
+                                            ),
+                                            blurRadius: 6,
+                                          ),
+                                        ]
+                                      : [],
+                                ),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(6),
+                                  child: Image.asset(
+                                    'lib/assets/RoboTech Logo.jpg',
+                                    height: 38,
+                                    fit: BoxFit.contain,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Container(
+                      height: 2,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            AppTheme.neonCyan,
+                            AppTheme.neonPurple.withValues(alpha: 0.5),
+                            Colors.transparent,
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 24),
-                  
-                  // Slide Body
-                  Expanded(
-                    child: child,
-                  ),
-                ],
+                    const SizedBox(height: 24),
+
+                    // Slide Body
+                    Expanded(child: Center(child: child)),
+                  ],
+                ),
               ),
             ),
           ),
@@ -199,7 +206,7 @@ class StarrySkyPainter extends CustomPainter {
     final isDark = AppTheme.isDarkMode.value;
     final paint = Paint();
     const int starCount = 100;
-    
+
     for (int i = 0; i < starCount; i++) {
       // Deterministic hash positions
       final double xRaw = (sin(i * 12345.67) * 0.5 + 0.5);
@@ -249,14 +256,16 @@ class PerspectiveGridPainter extends CustomPainter {
       final gradient = LinearGradient(
         colors: [
           gridColor.withValues(alpha: 0.0),
-          gridColor.withValues(alpha: isDark ? 0.12 : 0.05)
+          gridColor.withValues(alpha: isDark ? 0.12 : 0.05),
         ],
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
       );
 
       final linePaint = Paint()
-        ..shader = gradient.createShader(Rect.fromPoints(vanishingPointBottom, targetPoint))
+        ..shader = gradient.createShader(
+          Rect.fromPoints(vanishingPointBottom, targetPoint),
+        )
         ..strokeWidth = 0.8;
 
       canvas.drawLine(vanishingPointBottom, targetPoint, linePaint);
@@ -265,9 +274,11 @@ class PerspectiveGridPainter extends CustomPainter {
     const int horizontalLinesCount = 10;
     for (int i = 0; i < horizontalLinesCount; i++) {
       final double progress = i / horizontalLinesCount;
-      final double y = vanishingPointBottom.dy + (size.height - vanishingPointBottom.dy) * (progress * progress);
+      final double y =
+          vanishingPointBottom.dy +
+          (size.height - vanishingPointBottom.dy) * (progress * progress);
       final double opacity = progress * (isDark ? 0.12 : 0.05);
-      
+
       final hPaint = Paint()
         ..color = gridColor.withValues(alpha: opacity)
         ..strokeWidth = 0.6;
@@ -285,14 +296,16 @@ class PerspectiveGridPainter extends CustomPainter {
       final gradient = LinearGradient(
         colors: [
           gridColor.withValues(alpha: 0.0),
-          gridColor.withValues(alpha: isDark ? 0.12 : 0.05)
+          gridColor.withValues(alpha: isDark ? 0.12 : 0.05),
         ],
         begin: Alignment.bottomCenter,
         end: Alignment.topCenter,
       );
 
       final linePaint = Paint()
-        ..shader = gradient.createShader(Rect.fromPoints(vanishingPointTop, targetPoint))
+        ..shader = gradient.createShader(
+          Rect.fromPoints(vanishingPointTop, targetPoint),
+        )
         ..strokeWidth = 0.8;
 
       canvas.drawLine(vanishingPointTop, targetPoint, linePaint);

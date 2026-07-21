@@ -4,6 +4,7 @@ import 'presentation/presentation_harness.dart';
 import 'slides/slides.dart';
 
 void main() {
+  
   runApp(const MyApp());
 }
 
@@ -154,6 +155,36 @@ class MyApp extends StatelessWidget {
             builder: const Slide27AsyncAwait(),
           ),
           SlideInfo(
+            title: "Section 3 Start",
+            section: "OOP Fundamentals",
+            builder: const Slide30DividerOOP(),
+          ),
+          SlideInfo(
+            title: "Class vs. Object",
+            section: "OOP Fundamentals",
+            builder: const Slide31ClassVsObject(),
+          ),
+          SlideInfo(
+            title: "Inheritance",
+            section: "OOP Fundamentals",
+            builder: const Slide32Inheritance(),
+          ),
+          SlideInfo(
+            title: "Polymorphism",
+            section: "OOP Fundamentals",
+            builder: const Slide33Polymorphism(),
+          ),
+          SlideInfo(
+            title: "Abstraction",
+            section: "OOP Fundamentals",
+            builder: const Slide34Abstraction(),
+          ),
+          SlideInfo(
+            title: "Encapsulation",
+            section: "OOP Fundamentals",
+            builder: const Slide35Encapsulation(),
+          ),
+          SlideInfo(
             title: "Game: Datatype Matcher",
             section: "Interactive Challenges",
             builder: const Slide28SortingGame(),
@@ -162,6 +193,11 @@ class MyApp extends StatelessWidget {
             title: "Interactive Quiz",
             section: "Interactive Challenges",
             builder: const Slide29Quiz(),
+          ),
+          SlideInfo(
+            title: "Thank You",
+            section: "Conclusion",
+            builder: const Slide36ThankYou(),
           ),
         ],
       ),

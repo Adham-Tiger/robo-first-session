@@ -26,50 +26,55 @@ class _Slide4MobileDevDefState extends State<Slide4MobileDevDef> {
             flex: 5,
             child: Padding(
               padding: const EdgeInsets.only(right: 24.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    "Mobile Application Development is the process of creating software applications that run on mobile devices (smartphones & tablets).",
-                    style: GoogleFonts.outfit(
-                      fontSize: 18,
-                      height: 1.6,
-                      color: Colors.white,
-                      fontWeight: FontWeight.w500,
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "Mobile Application Development is the process of creating software applications that run on mobile devices (smartphones & tablets).",
+                      style: GoogleFonts.outfit(
+                        fontSize: 18,
+                        height: 1.6,
+                        color: Colors.white,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ).animate().fadeIn(duration: 500.ms),
+                    const SizedBox(height: 30),
+                    Text(
+                      "Key Aspects (Select to preview in device):",
+                      style: GoogleFonts.outfit(
+                        fontSize: 14,
+                        color: AppTheme.textSecondary,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                  ).animate().fadeIn(duration: 500.ms),
-                  const SizedBox(height: 30),
-                  Text(
-                    "Key Aspects (Select to preview in device):",
-                    style: GoogleFonts.outfit(
-                      fontSize: 14,
-                      color: AppTheme.textSecondary,
-                      fontWeight: FontWeight.bold,
+                    const SizedBox(height: 12),
+                    _buildSelectorButton(
+                      index: 0,
+                      title: "User Experience (UX/UI)",
+                      desc:
+                          "Tailored for small touch screens, gesture controls, and high responsiveness.",
+                      icon: Icons.touch_app,
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  _buildSelectorButton(
-                    index: 0,
-                    title: "User Experience (UX/UI)",
-                    desc: "Tailored for small touch screens, gesture controls, and high responsiveness.",
-                    icon: Icons.touch_app,
-                  ),
-                  const SizedBox(height: 12),
-                  _buildSelectorButton(
-                    index: 1,
-                    title: "Hardware Integration",
-                    desc: "Accessing camera, GPS, sensors, Bluetooth, and biometric scanners directly.",
-                    icon: Icons.camera_alt,
-                  ),
-                  const SizedBox(height: 12),
-                  _buildSelectorButton(
-                    index: 2,
-                    title: "Performance & Battery",
-                    desc: "Optimizing apps to run on limited memory, CPUs, and power resources.",
-                    icon: Icons.battery_charging_full,
-                  ),
-                ],
+                    const SizedBox(height: 12),
+                    _buildSelectorButton(
+                      index: 1,
+                      title: "Hardware Integration",
+                      desc:
+                          "Accessing camera, GPS, sensors, Bluetooth, and biometric scanners directly.",
+                      icon: Icons.camera_alt,
+                    ),
+                    const SizedBox(height: 12),
+                    _buildSelectorButton(
+                      index: 2,
+                      title: "Performance & Battery",
+                      desc:
+                          "Optimizing apps to run on limited memory, CPUs, and power resources.",
+                      icon: Icons.battery_charging_full,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -89,7 +94,7 @@ class _Slide4MobileDevDefState extends State<Slide4MobileDevDef> {
                     BoxShadow(
                       color: AppTheme.neonCyan.withValues(alpha: 0.15),
                       blurRadius: 30,
-                    )
+                    ),
                   ],
                 ),
                 child: Stack(
@@ -149,10 +154,14 @@ class _Slide4MobileDevDefState extends State<Slide4MobileDevDef> {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: isSelected ? AppTheme.neonCyan.withValues(alpha: 0.08) : Colors.transparent,
+          color: isSelected
+              ? AppTheme.neonCyan.withValues(alpha: 0.08)
+              : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? AppTheme.neonCyan.withValues(alpha: 0.4) : Colors.white10,
+            color: isSelected
+                ? AppTheme.neonCyan.withValues(alpha: 0.4)
+                : Colors.white10,
             width: isSelected ? 1.5 : 1.0,
           ),
         ),
@@ -182,7 +191,9 @@ class _Slide4MobileDevDefState extends State<Slide4MobileDevDef> {
                     desc,
                     style: GoogleFonts.outfit(
                       fontSize: 12,
-                      color: isSelected ? Colors.white70 : AppTheme.textSecondary.withValues(alpha: 0.7),
+                      color: isSelected
+                          ? Colors.white70
+                          : AppTheme.textSecondary.withValues(alpha: 0.7),
                       height: 1.4,
                     ),
                   ),
@@ -206,9 +217,24 @@ class _Slide4MobileDevDefState extends State<Slide4MobileDevDef> {
               color: AppTheme.neonCyan.withValues(alpha: 0.1),
               child: Row(
                 children: [
-                  Icon(Icons.touch_app, color: AppTheme.neonCyan, size: 16),
+                  Expanded(
+                    child: FittedBox(
+                      child: Icon(
+                        Icons.touch_app,
+                        color: AppTheme.neonCyan,
+                        size: 16,
+                      ),
+                    ),
+                  ),
                   const SizedBox(width: 8),
-                  Text("UX Interactive App", style: GoogleFonts.outfit(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
+                  Text(
+                    "UX Interactive App",
+                    style: GoogleFonts.outfit(
+                      color: Colors.white,
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -219,22 +245,35 @@ class _Slide4MobileDevDefState extends State<Slide4MobileDevDef> {
                   children: [
                     Icon(Icons.gesture, size: 48, color: AppTheme.neonCyan),
                     const SizedBox(height: 16),
-                    Text("Swipe & Tap gestures", style: GoogleFonts.outfit(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold)),
+                    Text(
+                      "Swipe & Tap gestures",
+                      style: GoogleFonts.outfit(
+                        color: Colors.white,
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     const SizedBox(height: 8),
                     Container(
                       margin: const EdgeInsets.symmetric(horizontal: 16),
                       padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.05), borderRadius: BorderRadius.circular(8)),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.05),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
                       child: Text(
                         "Mobile apps respond instantly to physical gestures.",
                         textAlign: TextAlign.center,
-                        style: GoogleFonts.outfit(color: Colors.white60, fontSize: 11),
+                        style: GoogleFonts.outfit(
+                          color: Colors.white60,
+                          fontSize: 11,
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
-            )
+            ),
           ],
         );
       case 1:
@@ -246,9 +285,20 @@ class _Slide4MobileDevDefState extends State<Slide4MobileDevDef> {
               color: AppTheme.neonPurple.withValues(alpha: 0.1),
               child: Row(
                 children: [
-                  Icon(Icons.settings_input_composite, color: AppTheme.neonPurple, size: 16),
+                  Icon(
+                    Icons.settings_input_composite,
+                    color: AppTheme.neonPurple,
+                    size: 16,
+                  ),
                   const SizedBox(width: 8),
-                  Text("Hardware Simulator", style: GoogleFonts.outfit(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
+                  Text(
+                    "Hardware Simulator",
+                    style: GoogleFonts.outfit(
+                      color: Colors.white,
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -260,21 +310,42 @@ class _Slide4MobileDevDefState extends State<Slide4MobileDevDef> {
                   children: [
                     Icon(Icons.gps_fixed, size: 40, color: AppTheme.neonPurple),
                     const SizedBox(height: 12),
-                    Text("GPS Coordinates", style: GoogleFonts.outfit(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold)),
-                    Text("Lat: 30.0444, Lng: 31.2357", style: GoogleFonts.firaCode(color: AppTheme.neonPurple, fontSize: 10)),
+                    Text(
+                      "GPS Coordinates",
+                      style: GoogleFonts.outfit(
+                        color: Colors.white,
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      "Lat: 30.0444, Lng: 31.2357",
+                      style: GoogleFonts.firaCode(
+                        color: AppTheme.neonPurple,
+                        fontSize: 10,
+                      ),
+                    ),
                     const SizedBox(height: 16),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        _buildHardwareSensorIcon(Icons.camera_alt, "Camera", true),
-                        _buildHardwareSensorIcon(Icons.fingerprint, "Biometrics", true),
+                        _buildHardwareSensorIcon(
+                          Icons.camera_alt,
+                          "Camera",
+                          true,
+                        ),
+                        _buildHardwareSensorIcon(
+                          Icons.fingerprint,
+                          "Biometrics",
+                          true,
+                        ),
                         _buildHardwareSensorIcon(Icons.bluetooth, "BLE", false),
                       ],
                     ),
                   ],
                 ),
               ),
-            )
+            ),
           ],
         );
       case 2:
@@ -289,7 +360,14 @@ class _Slide4MobileDevDefState extends State<Slide4MobileDevDef> {
                 children: [
                   Icon(Icons.bolt, color: AppTheme.neonOrange, size: 16),
                   const SizedBox(width: 8),
-                  Text("Performance Monitor", style: GoogleFonts.outfit(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
+                  Text(
+                    "Performance Monitor",
+                    style: GoogleFonts.outfit(
+                      color: Colors.white,
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -302,8 +380,22 @@ class _Slide4MobileDevDefState extends State<Slide4MobileDevDef> {
                     children: [
                       Icon(Icons.speed, size: 40, color: AppTheme.neonOrange),
                       const SizedBox(height: 8),
-                      Text("App Framerate", style: GoogleFonts.outfit(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold)),
-                      Text("60 FPS (Stable)", style: GoogleFonts.outfit(color: Colors.greenAccent, fontSize: 14, fontWeight: FontWeight.bold)),
+                      Text(
+                        "App Framerate",
+                        style: GoogleFonts.outfit(
+                          color: Colors.white,
+                          fontSize: 13,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        "60 FPS (Stable)",
+                        style: GoogleFonts.outfit(
+                          color: Colors.greenAccent,
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                       const SizedBox(height: 16),
                       // CPU bar
                       _buildPerformanceMeter("CPU", 0.35, AppTheme.neonOrange),
@@ -313,7 +405,7 @@ class _Slide4MobileDevDefState extends State<Slide4MobileDevDef> {
                   ),
                 ),
               ),
-            )
+            ),
           ],
         );
     }
@@ -325,14 +417,27 @@ class _Slide4MobileDevDefState extends State<Slide4MobileDevDef> {
         Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: active ? AppTheme.neonPurple.withValues(alpha: 0.15) : Colors.white10,
+            color: active
+                ? AppTheme.neonPurple.withValues(alpha: 0.15)
+                : Colors.white10,
             shape: BoxShape.circle,
-            border: Border.all(color: active ? AppTheme.neonPurple.withValues(alpha: 0.4) : Colors.transparent),
+            border: Border.all(
+              color: active
+                  ? AppTheme.neonPurple.withValues(alpha: 0.4)
+                  : Colors.transparent,
+            ),
           ),
-          child: Icon(icon, size: 16, color: active ? AppTheme.neonPurple : Colors.white24),
+          child: Icon(
+            icon,
+            size: 16,
+            color: active ? AppTheme.neonPurple : Colors.white24,
+          ),
         ),
         const SizedBox(height: 4),
-        Text(label, style: GoogleFonts.outfit(fontSize: 8, color: Colors.white70)),
+        Text(
+          label,
+          style: GoogleFonts.outfit(fontSize: 8, color: Colors.white70),
+        ),
       ],
     );
   }
@@ -344,8 +449,14 @@ class _Slide4MobileDevDefState extends State<Slide4MobileDevDef> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(label, style: GoogleFonts.outfit(fontSize: 9, color: Colors.white70)),
-            Text("${(value * 100).toInt()}%", style: GoogleFonts.firaCode(fontSize: 9, color: color)),
+            Text(
+              label,
+              style: GoogleFonts.outfit(fontSize: 9, color: Colors.white70),
+            ),
+            Text(
+              "${(value * 100).toInt()}%",
+              style: GoogleFonts.firaCode(fontSize: 9, color: color),
+            ),
           ],
         ),
         const SizedBox(height: 4),

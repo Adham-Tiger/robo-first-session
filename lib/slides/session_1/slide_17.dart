@@ -27,85 +27,115 @@ class _Slide17TernaryState extends State<Slide17Ternary> {
             flex: 5,
             child: Padding(
               padding: const EdgeInsets.only(right: 24.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    "The ternary operator is a short way to write if-else statements. It takes three operands: a condition, a result if true, and a result if false.",
-                    style: GoogleFonts.outfit(fontSize: 16, height: 1.6, color: AppTheme.textPrimary),
-                  ),
-                  const SizedBox(height: 24),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                    decoration: BoxDecoration(
-                      color: Colors.black26,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: Colors.white10),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "The ternary operator is a short way to write if-else statements. It takes three operands: a condition, a result if true, and a result if false.",
+                      style: GoogleFonts.outfit(
+                        fontSize: 16,
+                        height: 1.6,
+                        color: AppTheme.textPrimary,
+                      ),
                     ),
-                    child: Text(
-                      "Syntax:\ncondition ? value_if_true : value_if_false;",
-                      style: GoogleFonts.firaCode(fontSize: 14, color: AppTheme.neonCyan, height: 1.5),
-                    ),
-                  ),
-                  const SizedBox(height: 32),
-                  
-                  // Interactive Controller Card
-                  Container(
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: AppTheme.cardBg,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: Colors.white10),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Select value of x:",
-                          style: GoogleFonts.outfit(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white),
+                    const SizedBox(height: 24),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.black26,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: Colors.white10),
+                      ),
+                      child: Text(
+                        "Syntax:\ncondition ? value_if_true : value_if_false;",
+                        style: GoogleFonts.firaCode(
+                          fontSize: 14,
+                          color: AppTheme.neonCyan,
+                          height: 1.5,
                         ),
-                        const SizedBox(height: 12),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [1, 2, 3].map((val) {
-                            final isSelected = _x == val;
-                            return ElevatedButton(
-                              onPressed: () => setState(() => _x = val),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: isSelected ? AppTheme.neonCyan : Colors.white10,
-                                foregroundColor: isSelected ? Colors.black : Colors.white70,
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                              ),
-                              child: Text(
-                                "x = $val",
-                                style: GoogleFonts.outfit(fontWeight: FontWeight.bold),
-                              ),
-                            );
-                          }).toList(),
-                        ),
-                        const SizedBox(height: 20),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              "Condition (x == 3):",
-                              style: GoogleFonts.outfit(fontSize: 13, color: AppTheme.textSecondary),
+                      ),
+                    ),
+                    const SizedBox(height: 32),
+
+                    // Interactive Controller Card
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: AppTheme.cardBg,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: Colors.white10),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Select value of x:",
+                            style: GoogleFonts.outfit(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
                             ),
-                            Text(
-                              isEqual ? "TRUE" : "FALSE",
-                              style: GoogleFonts.outfit(
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                                color: isEqual ? AppTheme.neonGreen : AppTheme.neonOrange,
+                          ),
+                          const SizedBox(height: 12),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [1, 2, 3].map((val) {
+                              final isSelected = _x == val;
+                              return ElevatedButton(
+                                onPressed: () => setState(() => _x = val),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: isSelected
+                                      ? AppTheme.neonCyan
+                                      : Colors.white10,
+                                  foregroundColor: isSelected
+                                      ? Colors.black
+                                      : Colors.white70,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                ),
+                                child: Text(
+                                  "x = $val",
+                                  style: GoogleFonts.outfit(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              );
+                            }).toList(),
+                          ),
+                          const SizedBox(height: 20),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "Condition (x == 3):",
+                                style: GoogleFonts.outfit(
+                                  fontSize: 13,
+                                  color: AppTheme.textSecondary,
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                      ],
+                              Text(
+                                isEqual ? "TRUE" : "FALSE",
+                                style: GoogleFonts.outfit(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
+                                  color: isEqual
+                                      ? AppTheme.neonGreen
+                                      : AppTheme.neonOrange,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -120,65 +150,94 @@ class _Slide17TernaryState extends State<Slide17Ternary> {
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: Colors.white10),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    "Compiler View:",
-                    style: GoogleFonts.outfit(fontSize: 12, color: AppTheme.textSecondary, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 20),
-                  
-                  // Complete single-line code
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.black,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      "(x == 3) ? print(\"x = 3\") : print(\"not equal 3\");",
-                      style: GoogleFonts.firaCode(fontSize: 12, color: Colors.white70),
-                    ),
-                  ),
-                  const SizedBox(height: 32),
-                  
-                  // Visual representation of the statement
-                  Column(
-                    children: [
-                      // Condition box
-                      _buildBlock("Condition: ( $_x == 3 )", true, Colors.white24),
-                      const SizedBox(height: 12),
-                      Icon(Icons.arrow_downward, color: Colors.white24),
-                      const SizedBox(height: 12),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              children: [
-                                _buildBlock("True Branch", isEqual, AppTheme.neonGreen),
-                                const SizedBox(height: 8),
-                                _buildOutputBlock("print(\"x = 3\")", isEqual, AppTheme.neonGreen),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 16),
-                          Expanded(
-                            child: Column(
-                              children: [
-                                _buildBlock("False Branch", !isEqual, AppTheme.neonOrange),
-                                const SizedBox(height: 8),
-                                _buildOutputBlock("print(\"not equal 3\")", !isEqual, AppTheme.neonOrange),
-                              ],
-                            ),
-                          ),
-                        ],
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "Compiler View:",
+                      style: GoogleFonts.outfit(
+                        fontSize: 12,
+                        color: AppTheme.textSecondary,
+                        fontWeight: FontWeight.bold,
                       ),
-                    ],
-                  ),
-                ],
+                    ),
+                    const SizedBox(height: 20),
+
+                    // Complete single-line code
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Colors.black,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        "(x == 3) ? print(\"x = 3\") : print(\"not equal 3\");",
+                        style: GoogleFonts.firaCode(
+                          fontSize: 12,
+                          color: Colors.white70,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 32),
+
+                    // Visual representation of the statement
+                    Column(
+                      children: [
+                        // Condition box
+                        _buildBlock(
+                          "Condition: ( $_x == 3 )",
+                          true,
+                          Colors.white24,
+                        ),
+                        const SizedBox(height: 12),
+                        Icon(Icons.arrow_downward, color: Colors.white24),
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                children: [
+                                  _buildBlock(
+                                    "True Branch",
+                                    isEqual,
+                                    AppTheme.neonGreen,
+                                  ),
+                                  const SizedBox(height: 8),
+                                  _buildOutputBlock(
+                                    "print(\"x = 3\")",
+                                    isEqual,
+                                    AppTheme.neonGreen,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Column(
+                                children: [
+                                  _buildBlock(
+                                    "False Branch",
+                                    !isEqual,
+                                    AppTheme.neonOrange,
+                                  ),
+                                  const SizedBox(height: 8),
+                                  _buildOutputBlock(
+                                    "print(\"not equal 3\")",
+                                    !isEqual,
+                                    AppTheme.neonOrange,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -230,8 +289,12 @@ class _Slide17TernaryState extends State<Slide17Ternary> {
           code,
           style: GoogleFonts.firaCode(
             fontSize: 11,
-            color: active ? color : AppTheme.textSecondary.withValues(alpha: 0.3),
-            decoration: active ? TextDecoration.none : TextDecoration.lineThrough,
+            color: active
+                ? color
+                : AppTheme.textSecondary.withValues(alpha: 0.3),
+            decoration: active
+                ? TextDecoration.none
+                : TextDecoration.lineThrough,
           ),
         ),
       ),

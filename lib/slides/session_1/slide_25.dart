@@ -42,15 +42,30 @@ class _Slide25NullSafetyState extends State<Slide25NullSafety> {
             children: [
               Text(
                 "How do we handle variables that might be null?",
-                style: GoogleFonts.outfit(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.neonCyan),
+                style: GoogleFonts.outfit(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: AppTheme.neonCyan,
+                ),
               ),
               // State Switcher
               Row(
                 children: [
-                  Text("Variable value: ", style: GoogleFonts.outfit(color: AppTheme.textSecondary)),
+                  Text(
+                    "Variable value: ",
+                    style: GoogleFonts.outfit(color: AppTheme.textSecondary),
+                  ),
                   const SizedBox(width: 8),
                   ChoiceChip(
-                    label: Text("username = null", style: GoogleFonts.firaCode(color: _isUsernameNull ? Colors.black : AppTheme.textSecondary, fontSize: 13)),
+                    label: Text(
+                      "username = null",
+                      style: GoogleFonts.firaCode(
+                        color: _isUsernameNull
+                            ? Colors.black
+                            : AppTheme.textSecondary,
+                        fontSize: 13,
+                      ),
+                    ),
                     selected: _isUsernameNull,
                     selectedColor: AppTheme.neonPurple,
                     backgroundColor: AppTheme.cardBg,
@@ -60,7 +75,15 @@ class _Slide25NullSafetyState extends State<Slide25NullSafety> {
                   ),
                   const SizedBox(width: 8),
                   ChoiceChip(
-                    label: Text("username = \"Mostafa\"", style: GoogleFonts.firaCode(color: !_isUsernameNull ? Colors.black : AppTheme.textSecondary, fontSize: 13)),
+                    label: Text(
+                      "username = \"Mostafa\"",
+                      style: GoogleFonts.firaCode(
+                        color: !_isUsernameNull
+                            ? Colors.black
+                            : AppTheme.textSecondary,
+                        fontSize: 13,
+                      ),
+                    ),
                     selected: !_isUsernameNull,
                     selectedColor: AppTheme.neonCyan,
                     backgroundColor: AppTheme.cardBg,
@@ -73,7 +96,7 @@ class _Slide25NullSafetyState extends State<Slide25NullSafety> {
             ],
           ),
           const SizedBox(height: 20),
-          
+
           // Operator Cards
           Expanded(
             child: Row(
@@ -134,36 +157,68 @@ class _Slide25NullSafetyState extends State<Slide25NullSafety> {
       decoration: BoxDecoration(
         color: AppTheme.cardBg.withValues(alpha: 0.4),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: isCrash ? Colors.redAccent.withValues(alpha: 0.4) : Colors.white10),
+        border: Border.all(
+          color: isCrash
+              ? Colors.redAccent.withValues(alpha: 0.4)
+              : Colors.white10,
+        ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: GoogleFonts.outfit(fontWeight: FontWeight.bold, fontSize: 16, color: activeColor)),
-          const SizedBox(height: 8),
-          Text(desc, style: GoogleFonts.outfit(color: AppTheme.textSecondary, fontSize: 13, height: 1.4)),
-          const SizedBox(height: 16),
-          // Code Box
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(color: const Color(0xFF0F172A), borderRadius: BorderRadius.circular(8)),
-            child: Text(code, style: GoogleFonts.firaCode(fontSize: 13, color: Colors.white70)),
-          ),
-          const Spacer(),
-          Divider(color: Colors.white10),
-          const SizedBox(height: 8),
-          Text("LIVE RESULT:", style: GoogleFonts.outfit(color: Colors.grey, fontSize: 11)),
-          const SizedBox(height: 6),
-          Text(
-            result,
-            style: GoogleFonts.firaCode(
-              color: activeColor,
-              fontWeight: FontWeight.bold,
-              fontSize: 14,
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: GoogleFonts.outfit(
+                fontWeight: FontWeight.bold,
+                fontSize: 16,
+                color: activeColor,
+              ),
             ),
-          ),
-        ],
+            const SizedBox(height: 8),
+            Text(
+              desc,
+              style: GoogleFonts.outfit(
+                color: AppTheme.textSecondary,
+                fontSize: 13,
+                height: 1.4,
+              ),
+            ),
+            const SizedBox(height: 16),
+            // Code Box
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: const Color(0xFF0F172A),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                code,
+                style: GoogleFonts.firaCode(
+                  fontSize: 13,
+                  color: Colors.white70,
+                ),
+              ),
+            ),
+            // const Spacer(),
+            Divider(color: Colors.white10),
+            const SizedBox(height: 8),
+            Text(
+              "LIVE RESULT:",
+              style: GoogleFonts.outfit(color: Colors.grey, fontSize: 11),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              result,
+              style: GoogleFonts.firaCode(
+                color: activeColor,
+                fontWeight: FontWeight.bold,
+                fontSize: 14,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

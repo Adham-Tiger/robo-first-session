@@ -12,7 +12,8 @@ class Slide19ForLoop extends StatefulWidget {
 
 class _Slide19ForLoopState extends State<Slide19ForLoop> {
   int _i = 1;
-  int _step = 0; // 0: initial, 1: checking, 2: executing/printing, 3: incrementing, 4: terminated
+  int _step =
+      0; // 0: initial, 1: checking, 2: executing/printing, 3: incrementing, 4: terminated
   final List<String> _consoleLogs = [];
 
   void _resetSimulator() {
@@ -60,84 +61,98 @@ class _Slide19ForLoopState extends State<Slide19ForLoop> {
             flex: 5,
             child: Padding(
               padding: const EdgeInsets.only(right: 24.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    "Loops are used to run a block of code multiple times. A for loop is ideal when you know in advance how many times you want the loop to execute.",
-                    style: GoogleFonts.outfit(fontSize: 16, height: 1.6, color: AppTheme.textPrimary),
-                  ),
-                  const SizedBox(height: 24),
-                  
-                  // Interactive Controller Card
-                  Container(
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: AppTheme.cardBg,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: Colors.white10),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "Loops are used to run a block of code multiple times. A for loop is ideal when you know in advance how many times you want the loop to execute.",
+                      style: GoogleFonts.outfit(
+                        fontSize: 16,
+                        height: 1.6,
+                        color: AppTheme.textPrimary,
+                      ),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              "Variable state: i = $_i",
-                              style: GoogleFonts.outfit(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: AppTheme.neonCyan,
+                    const SizedBox(height: 24),
+
+                    // Interactive Controller Card
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: AppTheme.cardBg,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: Colors.white10),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "Variable state: i = $_i",
+                                style: GoogleFonts.outfit(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppTheme.neonCyan,
+                                ),
                               ),
-                            ),
-                            Text(
-                              _getStepDescription(),
-                              style: GoogleFonts.outfit(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: AppTheme.neonOrange,
+                              Text(
+                                _getStepDescription(),
+                                style: GoogleFonts.outfit(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppTheme.neonOrange,
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 20),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            ElevatedButton.icon(
-                              onPressed: _step == 4 ? null : _nextStep,
-                              icon: Icon(Icons.play_arrow),
-                              label: Text(
-                                _step == 0 ? "Start Loop" : "Next Step",
-                                style: GoogleFonts.outfit(fontWeight: FontWeight.bold),
+                            ],
+                          ),
+                          const SizedBox(height: 20),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              ElevatedButton.icon(
+                                onPressed: _step == 4 ? null : _nextStep,
+                                icon: Icon(Icons.play_arrow),
+                                label: Text(
+                                  _step == 0 ? "Start Loop" : "Next Step",
+                                  style: GoogleFonts.outfit(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: AppTheme.neonCyan,
+                                  foregroundColor: Colors.black,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                ),
                               ),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: AppTheme.neonCyan,
-                                foregroundColor: Colors.black,
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                              OutlinedButton.icon(
+                                onPressed: _resetSimulator,
+                                icon: Icon(Icons.refresh),
+                                label: Text(
+                                  "Reset",
+                                  style: GoogleFonts.outfit(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: AppTheme.neonPurple,
+                                  side: BorderSide(color: AppTheme.neonPurple),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                ),
                               ),
-                            ),
-                            OutlinedButton.icon(
-                              onPressed: _resetSimulator,
-                              icon: Icon(Icons.refresh),
-                              label: Text(
-                                "Reset",
-                                style: GoogleFonts.outfit(fontWeight: FontWeight.bold),
-                              ),
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: AppTheme.neonPurple,
-                                side: BorderSide(color: AppTheme.neonPurple),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -145,86 +160,112 @@ class _Slide19ForLoopState extends State<Slide19ForLoop> {
           // Right: Visual Loop Code Trace & Virtual Console Output
           Expanded(
             flex: 5,
-            child: Column(
-              children: [
-                // Code block with phase highlight
-                Container(
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF0F172A),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: Colors.white10),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Code execution trace:",
-                        style: GoogleFonts.outfit(fontSize: 12, color: AppTheme.textSecondary, fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(height: 12),
-                      _buildCodeLine("void main() {", false),
-                      
-                      // Highlight sections of the for loop head
-                      Padding(
-                        padding: const EdgeInsets.only(left: 12.0),
-                        child: RichText(
-                          text: TextSpan(
-                            style: GoogleFonts.firaCode(fontSize: 12, color: AppTheme.textSecondary),
-                            children: [
-                              TextSpan(
-                                text: "for (",
-                              ),
-                              TextSpan(
-                                text: "int i = 1;",
-                                style: TextStyle(
-                                  color: _step == 1 && _i == 1 ? Colors.white : AppTheme.textSecondary,
-                                  backgroundColor: _step == 1 && _i == 1 ? AppTheme.neonCyan.withValues(alpha: 0.2) : Colors.transparent,
-                                  fontWeight: _step == 1 && _i == 1 ? FontWeight.bold : FontWeight.normal,
-                                ),
-                              ),
-                              TextSpan(
-                                text: " ",
-                              ),
-                              TextSpan(
-                                text: "i <= 5;",
-                                style: TextStyle(
-                                  color: _step == 1 && _i > 1 ? Colors.white : AppTheme.textSecondary,
-                                  backgroundColor: _step == 1 && _i > 1 ? AppTheme.neonPurple.withValues(alpha: 0.2) : Colors.transparent,
-                                  fontWeight: _step == 1 && _i > 1 ? FontWeight.bold : FontWeight.normal,
-                                ),
-                              ),
-                              TextSpan(
-                                text: " ",
-                              ),
-                              TextSpan(
-                                text: "i++",
-                                style: TextStyle(
-                                  color: _step == 3 ? Colors.white : AppTheme.textSecondary,
-                                  backgroundColor: _step == 3 ? AppTheme.neonOrange.withValues(alpha: 0.2) : Colors.transparent,
-                                  fontWeight: _step == 3 ? FontWeight.bold : FontWeight.normal,
-                                ),
-                              ),
-                              TextSpan(
-                                text: ") {",
-                              ),
-                            ],
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  // Code block with phase highlight
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF0F172A),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: Colors.white10),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Code execution trace:",
+                          style: GoogleFonts.outfit(
+                            fontSize: 12,
+                            color: AppTheme.textSecondary,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
-                      ),
-                      
-                      _buildCodeLine("    print(\"Hello World\");", _step == 2),
-                      _buildCodeLine("  }", false),
-                      _buildCodeLine("}", false),
-                    ],
+                        const SizedBox(height: 12),
+                        _buildCodeLine("void main() {", false),
+
+                        // Highlight sections of the for loop head
+                        Padding(
+                          padding: const EdgeInsets.only(left: 12.0),
+                          child: RichText(
+                            text: TextSpan(
+                              style: GoogleFonts.firaCode(
+                                fontSize: 12,
+                                color: AppTheme.textSecondary,
+                              ),
+                              children: [
+                                TextSpan(text: "for ("),
+                                TextSpan(
+                                  text: "int i = 1;",
+                                  style: TextStyle(
+                                    color: _step == 1 && _i == 1
+                                        ? Colors.white
+                                        : AppTheme.textSecondary,
+                                    backgroundColor: _step == 1 && _i == 1
+                                        ? AppTheme.neonCyan.withValues(
+                                            alpha: 0.2,
+                                          )
+                                        : Colors.transparent,
+                                    fontWeight: _step == 1 && _i == 1
+                                        ? FontWeight.bold
+                                        : FontWeight.normal,
+                                  ),
+                                ),
+                                TextSpan(text: " "),
+                                TextSpan(
+                                  text: "i <= 5;",
+                                  style: TextStyle(
+                                    color: _step == 1 && _i > 1
+                                        ? Colors.white
+                                        : AppTheme.textSecondary,
+                                    backgroundColor: _step == 1 && _i > 1
+                                        ? AppTheme.neonPurple.withValues(
+                                            alpha: 0.2,
+                                          )
+                                        : Colors.transparent,
+                                    fontWeight: _step == 1 && _i > 1
+                                        ? FontWeight.bold
+                                        : FontWeight.normal,
+                                  ),
+                                ),
+                                TextSpan(text: " "),
+                                TextSpan(
+                                  text: "i++",
+                                  style: TextStyle(
+                                    color: _step == 3
+                                        ? Colors.white
+                                        : AppTheme.textSecondary,
+                                    backgroundColor: _step == 3
+                                        ? AppTheme.neonOrange.withValues(
+                                            alpha: 0.2,
+                                          )
+                                        : Colors.transparent,
+                                    fontWeight: _step == 3
+                                        ? FontWeight.bold
+                                        : FontWeight.normal,
+                                  ),
+                                ),
+                                TextSpan(text: ") {"),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        _buildCodeLine(
+                          "    print(\"Hello World\");",
+                          _step == 2,
+                        ),
+                        _buildCodeLine("  }", false),
+                        _buildCodeLine("}", false),
+                      ],
+                    ),
                   ),
-                ),
-                
-                const SizedBox(height: 16),
-                
-                // Virtual Console Output
-                Expanded(
-                  child: Container(
+
+                  const SizedBox(height: 16),
+
+                  // Virtual Console Output
+                  Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
@@ -244,12 +285,16 @@ class _Slide19ForLoopState extends State<Slide19ForLoop> {
                           ),
                         ),
                         const SizedBox(height: 12),
-                        Expanded(
+                        LimitedBox(
+                          maxHeight: 100,
                           child: _consoleLogs.isEmpty
                               ? Center(
                                   child: Text(
                                     "[Console is empty. Start loop to see output]",
-                                    style: GoogleFonts.firaCode(fontSize: 12, color: Colors.white24),
+                                    style: GoogleFonts.firaCode(
+                                      fontSize: 12,
+                                      color: Colors.white24,
+                                    ),
                                   ),
                                 )
                               : ListView.builder(
@@ -268,8 +313,8 @@ class _Slide19ForLoopState extends State<Slide19ForLoop> {
                       ],
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ],
@@ -282,7 +327,9 @@ class _Slide19ForLoopState extends State<Slide19ForLoop> {
       case 0:
         return "Not Started";
       case 1:
-        return _i <= 5 ? "Checking: $_i <= 5 (TRUE)" : "Checking: $_i <= 5 (FALSE)";
+        return _i <= 5
+            ? "Checking: $_i <= 5 (TRUE)"
+            : "Checking: $_i <= 5 (FALSE)";
       case 2:
         return "Executing Loop Body";
       case 3:
@@ -300,7 +347,9 @@ class _Slide19ForLoopState extends State<Slide19ForLoop> {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
-        color: isHighlighted ? AppTheme.neonCyan.withValues(alpha: 0.12) : Colors.transparent,
+        color: isHighlighted
+            ? AppTheme.neonCyan.withValues(alpha: 0.12)
+            : Colors.transparent,
         borderRadius: BorderRadius.circular(4),
       ),
       child: Text(

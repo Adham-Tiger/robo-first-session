@@ -31,18 +31,44 @@ class _Slide7EverythingWidgetState extends State<Slide7EverythingWidget> {
                 children: [
                   Text(
                     "In Flutter, the user interface is built entirely by combining widgets. From simple text to layout grids and page routes — everything is a widget.",
-                    style: GoogleFonts.outfit(fontSize: 16, height: 1.6, color: Colors.white),
+                    style: GoogleFonts.outfit(
+                      fontSize: 16,
+                      height: 1.6,
+                      color: Colors.white,
+                    ),
                   ),
                   const SizedBox(height: 24),
-                  Text("Explore widget categories:", style: GoogleFonts.outfit(fontSize: 14, color: AppTheme.textSecondary, fontWeight: FontWeight.bold)),
+                  Text(
+                    "Explore widget categories:",
+                    style: GoogleFonts.outfit(
+                      fontSize: 14,
+                      color: AppTheme.textSecondary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      _buildWidgetToggleCard(0, "Structural", Icons.dashboard, AppTheme.neonCyan),
+                      _buildWidgetToggleCard(
+                        0,
+                        "Structural",
+                        Icons.dashboard,
+                        AppTheme.neonCyan,
+                      ),
                       const SizedBox(width: 12),
-                      _buildWidgetToggleCard(1, "Stylistic", Icons.brush, AppTheme.neonPurple),
+                      _buildWidgetToggleCard(
+                        1,
+                        "Stylistic",
+                        Icons.brush,
+                        AppTheme.neonPurple,
+                      ),
                       const SizedBox(width: 12),
-                      _buildWidgetToggleCard(2, "Interactive", Icons.touch_app, AppTheme.neonOrange),
+                      _buildWidgetToggleCard(
+                        2,
+                        "Interactive",
+                        Icons.touch_app,
+                        AppTheme.neonOrange,
+                      ),
                     ],
                   ),
                 ],
@@ -53,16 +79,18 @@ class _Slide7EverythingWidgetState extends State<Slide7EverythingWidget> {
           // Right: Visual Sandbox
           Expanded(
             flex: 5,
-            child: Container(
-              padding: const EdgeInsets.all(28),
-              decoration: BoxDecoration(
-                color: AppTheme.cardBg.withValues(alpha: 0.4),
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: Colors.white10),
-              ),
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 300),
-                child: _buildInteractiveSandbox(),
+            child: SingleChildScrollView(
+              child: Container(
+                padding: const EdgeInsets.all(28),
+                decoration: BoxDecoration(
+                  color: AppTheme.cardBg.withValues(alpha: 0.4),
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: Colors.white10),
+                ),
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 300),
+                  child: _buildInteractiveSandbox(),
+                ),
               ),
             ),
           ),
@@ -71,7 +99,12 @@ class _Slide7EverythingWidgetState extends State<Slide7EverythingWidget> {
     );
   }
 
-  Widget _buildWidgetToggleCard(int index, String label, IconData icon, Color color) {
+  Widget _buildWidgetToggleCard(
+    int index,
+    String label,
+    IconData icon,
+    Color color,
+  ) {
     final isSelected = _activeWidgetType == index;
     return Expanded(
       child: GestureDetector(
@@ -88,7 +121,11 @@ class _Slide7EverythingWidgetState extends State<Slide7EverythingWidget> {
           ),
           child: Column(
             children: [
-              Icon(icon, color: isSelected ? color : AppTheme.textSecondary, size: 24),
+              Icon(
+                icon,
+                color: isSelected ? color : AppTheme.textSecondary,
+                size: 24,
+              ),
               const SizedBox(height: 8),
               Text(
                 label,
@@ -112,30 +149,73 @@ class _Slide7EverythingWidgetState extends State<Slide7EverythingWidget> {
           key: const ValueKey("StructuralSandbox"),
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text("Layout Structure (Rows & Columns)", style: GoogleFonts.outfit(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
+            Text(
+              "Layout Structure (Rows & Columns)",
+              style: GoogleFonts.outfit(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
             const SizedBox(height: 20),
             Container(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(color: Colors.black26, borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(
+                color: Colors.black26,
+                borderRadius: BorderRadius.circular(12),
+              ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  Container(width: 50, height: 50, decoration: BoxDecoration(color: AppTheme.neonCyan, borderRadius: BorderRadius.circular(8))),
-                  Container(width: 50, height: 50, decoration: BoxDecoration(color: AppTheme.neonPurple, borderRadius: BorderRadius.circular(8))),
-                  Container(width: 50, height: 50, decoration: BoxDecoration(color: AppTheme.neonOrange, borderRadius: BorderRadius.circular(8))),
+                  Container(
+                    width: 50,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      color: AppTheme.neonCyan,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  Container(
+                    width: 50,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      color: AppTheme.neonPurple,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  Container(
+                    width: 50,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      color: AppTheme.neonOrange,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
                 ],
               ),
             ),
             const SizedBox(height: 16),
-            Text("Code representation:", style: GoogleFonts.outfit(fontSize: 12, color: AppTheme.textSecondary)),
+            Text(
+              "Code representation:",
+              style: GoogleFonts.outfit(
+                fontSize: 12,
+                color: AppTheme.textSecondary,
+              ),
+            ),
             const SizedBox(height: 8),
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(8)),
+              decoration: BoxDecoration(
+                color: Colors.black,
+                borderRadius: BorderRadius.circular(8),
+              ),
               child: Text(
                 "Row(\n  children: [\n    Container(color: Cyan),\n    Container(color: Purple),\n    Container(color: Orange),\n  ],\n)",
-                style: GoogleFonts.firaCode(fontSize: 11, color: Colors.yellowAccent),
+                style: GoogleFonts.firaCode(
+                  fontSize: 11,
+                  color: Colors.yellowAccent,
+                ),
               ),
             ),
           ],
@@ -145,16 +225,28 @@ class _Slide7EverythingWidgetState extends State<Slide7EverythingWidget> {
           key: const ValueKey("StylisticSandbox"),
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text("Stylistic Widgets (Decorations)", style: GoogleFonts.outfit(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
+            Text(
+              "Stylistic Widgets (Decorations)",
+              style: GoogleFonts.outfit(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
             const SizedBox(height: 20),
             Container(
               width: 140,
               height: 70,
               decoration: BoxDecoration(
-                gradient: LinearGradient(colors: [AppTheme.neonPurple, AppTheme.neonCyan]),
+                gradient: LinearGradient(
+                  colors: [AppTheme.neonPurple, AppTheme.neonCyan],
+                ),
                 borderRadius: BorderRadius.circular(35),
                 boxShadow: [
-                  BoxShadow(color: AppTheme.neonPurple.withValues(alpha: 0.5), blurRadius: 15),
+                  BoxShadow(
+                    color: AppTheme.neonPurple.withValues(alpha: 0.5),
+                    blurRadius: 15,
+                  ),
                 ],
               ),
               child: const Center(
@@ -162,22 +254,36 @@ class _Slide7EverythingWidgetState extends State<Slide7EverythingWidget> {
               ),
             ),
             const SizedBox(height: 20),
-            Text("Styling code in Flutter:", style: GoogleFonts.outfit(fontSize: 12, color: AppTheme.textSecondary)),
+            Text(
+              "Styling code in Flutter:",
+              style: GoogleFonts.outfit(
+                fontSize: 12,
+                color: AppTheme.textSecondary,
+              ),
+            ),
             const SizedBox(height: 8),
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(8)),
+              decoration: BoxDecoration(
+                color: Colors.black,
+                borderRadius: BorderRadius.circular(8),
+              ),
               child: Text(
                 "BoxDecoration(\n  gradient: LinearGradient(...),\n  borderRadius: BorderRadius.circular(35),\n  boxShadow: [BoxShadow(...)],\n)",
-                style: GoogleFonts.firaCode(fontSize: 11, color: Colors.yellowAccent),
+                style: GoogleFonts.firaCode(
+                  fontSize: 11,
+                  color: Colors.yellowAccent,
+                ),
               ),
             ),
           ],
         );
       case 2:
       default:
-        return _InteractiveButtonSandbox(key: const ValueKey("InteractiveSandbox"));
+        return _InteractiveButtonSandbox(
+          key: const ValueKey("InteractiveSandbox"),
+        );
     }
   }
 }
@@ -186,7 +292,8 @@ class _InteractiveButtonSandbox extends StatefulWidget {
   const _InteractiveButtonSandbox({super.key});
 
   @override
-  State<_InteractiveButtonSandbox> createState() => _InteractiveButtonSandboxState();
+  State<_InteractiveButtonSandbox> createState() =>
+      _InteractiveButtonSandboxState();
 }
 
 class _InteractiveButtonSandboxState extends State<_InteractiveButtonSandbox> {
@@ -197,7 +304,14 @@ class _InteractiveButtonSandboxState extends State<_InteractiveButtonSandbox> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text("Interactive Widgets (Gestures)", style: GoogleFonts.outfit(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
+        Text(
+          "Interactive Widgets (Gestures)",
+          style: GoogleFonts.outfit(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
         const SizedBox(height: 20),
         ElevatedButton(
           onPressed: () {
@@ -208,24 +322,41 @@ class _InteractiveButtonSandboxState extends State<_InteractiveButtonSandbox> {
           style: ElevatedButton.styleFrom(
             backgroundColor: AppTheme.neonOrange,
             foregroundColor: Colors.black,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           ),
           child: Text(
             "TAP ME: $_counter",
-            style: GoogleFonts.outfit(fontSize: 16, fontWeight: FontWeight.bold),
+            style: GoogleFonts.outfit(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ),
         const SizedBox(height: 20),
-        Text("Interactivity is handled by closures:", style: GoogleFonts.outfit(fontSize: 12, color: AppTheme.textSecondary)),
+        Text(
+          "Interactivity is handled by closures:",
+          style: GoogleFonts.outfit(
+            fontSize: 12,
+            color: AppTheme.textSecondary,
+          ),
+        ),
         const SizedBox(height: 8),
         Container(
           width: double.infinity,
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(8)),
+          decoration: BoxDecoration(
+            color: Colors.black,
+            borderRadius: BorderRadius.circular(8),
+          ),
           child: Text(
             "GestureDetector(\n  onTap: () => setState(() => counter++),\n  child: CustomButton(),\n)",
-            style: GoogleFonts.firaCode(fontSize: 11, color: Colors.yellowAccent),
+            style: GoogleFonts.firaCode(
+              fontSize: 11,
+              color: Colors.yellowAccent,
+            ),
           ),
         ),
       ],

@@ -24,7 +24,7 @@ class _Slide20WhileLoopState extends State<Slide20WhileLoop> {
       _doWhileCounter = 0;
       _whileConsole.clear();
       _doWhileConsole.clear();
-      
+
       // Simulating: while(false)
       _whileConsole.add("// Checking while condition (false)");
       _whileConsole.add("// Loop skipped (0 executions)");
@@ -58,15 +58,21 @@ class _Slide20WhileLoopState extends State<Slide20WhileLoop> {
           // Intro Section
           Text(
             "While loops run as long as a condition remains true. The key difference is when the condition is checked:",
-            style: GoogleFonts.outfit(fontSize: 16, color: AppTheme.textPrimary),
+            style: GoogleFonts.outfit(
+              fontSize: 16,
+              color: AppTheme.textPrimary,
+            ),
           ),
           const SizedBox(height: 8),
           Text(
             "While is entry-controlled (checks first), while Do-While is exit-controlled (executes once before checking).",
-            style: GoogleFonts.outfit(fontSize: 14, color: AppTheme.textSecondary),
+            style: GoogleFonts.outfit(
+              fontSize: 14,
+              color: AppTheme.textSecondary,
+            ),
           ),
           const SizedBox(height: 16),
-          
+
           // Controller button
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -81,8 +87,13 @@ class _Slide20WhileLoopState extends State<Slide20WhileLoop> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppTheme.neonCyan,
                   foregroundColor: Colors.black,
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 12,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
               ),
             ],
@@ -103,61 +114,89 @@ class _Slide20WhileLoopState extends State<Slide20WhileLoop> {
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: Colors.white10),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          _hasRun
-                              ? "While Loop (Entry-Controlled) [Ran: $_whileCounter times]"
-                              : "While Loop (Entry-Controlled)",
-                          style: GoogleFonts.outfit(
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
-                            color: AppTheme.neonPurple,
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            _hasRun
+                                ? "While Loop (Entry-Controlled) [Ran: $_whileCounter times]"
+                                : "While Loop (Entry-Controlled)",
+                            style: GoogleFonts.outfit(
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                              color: AppTheme.neonPurple,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 12),
-                        Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(color: const Color(0xFF0F172A), borderRadius: BorderRadius.circular(8)),
-                          child: Text(
-                            "void main() {\n  bool condition = false;\n  while (condition) {\n    print(\"infinite Loop\");\n  }\n}",
-                            style: GoogleFonts.firaCode(fontSize: 12, color: Colors.white70),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          "Console Output:",
-                          style: GoogleFonts.outfit(fontSize: 12, fontWeight: FontWeight.bold, color: AppTheme.textSecondary),
-                        ),
-                        const SizedBox(height: 8),
-                        Expanded(
-                          child: Container(
+                          const SizedBox(height: 12),
+                          Container(
                             width: double.infinity,
                             padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(8)),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF0F172A),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              "void main() {\n  bool condition = false;\n  while (condition) {\n    print(\"infinite Loop\");\n  }\n}",
+                              style: GoogleFonts.firaCode(
+                                fontSize: 12,
+                                color: Colors.white70,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            "Console Output:",
+                            style: GoogleFonts.outfit(
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              color: AppTheme.textSecondary,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: Colors.black,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                             child: _whileConsole.isEmpty
-                                ? Center(child: Text("Console Empty", style: GoogleFonts.firaCode(fontSize: 11, color: Colors.white24)))
+                                ? Center(
+                                    child: Text(
+                                      "Console Empty. Click Run Button",
+                                      style: GoogleFonts.firaCode(
+                                        fontSize: 11,
+                                        color: Colors.white24,
+                                      ),
+                                    ),
+                                  )
                                 : ListView.builder(
+                                    physics: NeverScrollableScrollPhysics(),
+                                    shrinkWrap: true,
                                     itemCount: _whileConsole.length,
                                     itemBuilder: (context, index) {
                                       return Text(
                                         _whileConsole[index],
                                         style: GoogleFonts.firaCode(
                                           fontSize: 11,
-                                          color: _whileConsole[index].startsWith("//") ? Colors.white30 : AppTheme.neonCyan,
+                                          color:
+                                              _whileConsole[index].startsWith(
+                                                "//",
+                                              )
+                                              ? Colors.white30
+                                              : AppTheme.neonCyan,
                                         ),
                                       );
                                     },
                                   ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
-                
+
                 // Right Column: Do-While Loop
                 Expanded(
                   child: Container(
@@ -168,57 +207,85 @@ class _Slide20WhileLoopState extends State<Slide20WhileLoop> {
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: Colors.white10),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          _hasRun
-                              ? "Do-While Loop (Exit-Controlled) [Ran: $_doWhileCounter time]"
-                              : "Do-While Loop (Exit-Controlled)",
-                          style: GoogleFonts.outfit(
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
-                            color: AppTheme.neonGreen,
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            _hasRun
+                                ? "Do-While Loop (Exit-Controlled) [Ran: $_doWhileCounter time]"
+                                : "Do-While Loop (Exit-Controlled)",
+                            style: GoogleFonts.outfit(
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                              color: AppTheme.neonGreen,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 12),
-                        Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(color: const Color(0xFF0F172A), borderRadius: BorderRadius.circular(8)),
-                          child: Text(
-                            "void main() {\n  bool condition = false;\n  do {\n    print(\"just one loop\");\n  } while (condition);\n}",
-                            style: GoogleFonts.firaCode(fontSize: 12, color: Colors.white70),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          "Console Output:",
-                          style: GoogleFonts.outfit(fontSize: 12, fontWeight: FontWeight.bold, color: AppTheme.textSecondary),
-                        ),
-                        const SizedBox(height: 8),
-                        Expanded(
-                          child: Container(
+                          const SizedBox(height: 12),
+                          Container(
                             width: double.infinity,
                             padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(8)),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF0F172A),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              "void main() {\n  bool condition = false;\n  do {\n    print(\"just one loop\");\n  } while (condition);\n}",
+                              style: GoogleFonts.firaCode(
+                                fontSize: 12,
+                                color: Colors.white70,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            "Console Output:",
+                            style: GoogleFonts.outfit(
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              color: AppTheme.textSecondary,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: Colors.black,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                             child: _doWhileConsole.isEmpty
-                                ? Center(child: Text("Console Empty", style: GoogleFonts.firaCode(fontSize: 11, color: Colors.white24)))
+                                ? Center(
+                                    child: Text(
+                                      "Console Empty",
+                                      style: GoogleFonts.firaCode(
+                                        fontSize: 11,
+                                        color: Colors.white24,
+                                      ),
+                                    ),
+                                  )
                                 : ListView.builder(
+                                    physics: const NeverScrollableScrollPhysics(),
+                                    shrinkWrap: true,
                                     itemCount: _doWhileConsole.length,
                                     itemBuilder: (context, index) {
                                       return Text(
                                         _doWhileConsole[index],
                                         style: GoogleFonts.firaCode(
                                           fontSize: 11,
-                                          color: _doWhileConsole[index].startsWith("//") ? Colors.white30 : AppTheme.neonCyan,
+                                          color:
+                                              _doWhileConsole[index].startsWith(
+                                                "//",
+                                              )
+                                              ? Colors.white30
+                                              : AppTheme.neonCyan,
                                         ),
                                       );
                                     },
                                   ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
