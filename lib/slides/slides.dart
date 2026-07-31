@@ -34,3 +34,22 @@ export 'session_1/slide_33.dart';
 export 'session_1/slide_34.dart';
 export 'session_1/slide_35.dart';
 export 'session_1/slide_36.dart';
+
+// Session 2 Exports
+export 'session_2/slide_01.dart';
+export 'session_2/slide_02.dart';
+export 'session_2/slide_03.dart';
+export 'session_2/slide_04.dart';
+export 'session_2/slide_05.dart';
+export 'session_2/slide_06.dart';
+export 'session_2/slide_07.dart';
+export 'session_2/slide_08.dart';
+export 'session_2/slide_09.dart';
+export 'session_2/slide_10.dart';
+export 'session_2/slide_11.dart';
+export 'session_2/slide_12.dart';
+export 'session_2/slide_13.dart';
+export 'session_2/slide_14.dart';
+export 'session_2/slide_15.dart';
+export 'session_2/slide_16.dart';
+export 'session_2/slide_17.dart';

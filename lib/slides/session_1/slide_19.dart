@@ -12,23 +12,27 @@ class Slide19ForLoop extends StatefulWidget {
 
 class _Slide19ForLoopState extends State<Slide19ForLoop> {
   int _i = 1;
-  int _step =
-      0; // 0: initial, 1: checking, 2: executing/printing, 3: incrementing, 4: terminated
-  final List<String> _consoleLogs = [];
+
+  // -1:reset, 0: initial, 1: checking, 2: executing/printing, 3: incrementing, 4: terminated
+  int _step =-1;
+    final List<String> _consoleLogs = [];
 
   void _resetSimulator() {
     setState(() {
       _i = 1;
-      _step = 0;
+      _step = -1;
       _consoleLogs.clear();
     });
   }
 
   void _nextStep() {
     setState(() {
-      if (_step == 0) {
-        // Init phase
-        _i = 1;
+      if(_step==-1){
+        //init phase
+        _i=1;
+        _step=0;
+      }
+      else if (_step == 0) {
         _step = 1;
       } else if (_step == 1) {
         // Condition check phase
@@ -199,15 +203,15 @@ class _Slide19ForLoopState extends State<Slide19ForLoop> {
                                 TextSpan(
                                   text: "int i = 1;",
                                   style: TextStyle(
-                                    color: _step == 1 && _i == 1
+                                    color: _step == 0 
                                         ? Colors.white
                                         : AppTheme.textSecondary,
-                                    backgroundColor: _step == 1 && _i == 1
+                                    backgroundColor: _step == 0 
                                         ? AppTheme.neonCyan.withValues(
                                             alpha: 0.2,
                                           )
                                         : Colors.transparent,
-                                    fontWeight: _step == 1 && _i == 1
+                                    fontWeight: _step == 0 
                                         ? FontWeight.bold
                                         : FontWeight.normal,
                                   ),
@@ -216,15 +220,15 @@ class _Slide19ForLoopState extends State<Slide19ForLoop> {
                                 TextSpan(
                                   text: "i <= 5;",
                                   style: TextStyle(
-                                    color: _step == 1 && _i > 1
+                                    color: _step == 1 && _i >= 1
                                         ? Colors.white
                                         : AppTheme.textSecondary,
-                                    backgroundColor: _step == 1 && _i > 1
+                                    backgroundColor: _step == 1 && _i >= 1
                                         ? AppTheme.neonPurple.withValues(
                                             alpha: 0.2,
                                           )
                                         : Colors.transparent,
-                                    fontWeight: _step == 1 && _i > 1
+                                    fontWeight: _step == 1 && _i >= 1
                                         ? FontWeight.bold
                                         : FontWeight.normal,
                                   ),
@@ -324,7 +328,8 @@ class _Slide19ForLoopState extends State<Slide19ForLoop> {
 
   String _getStepDescription() {
     switch (_step) {
-      case 0:
+      case 0: return "intializing variable";
+      case -1:
         return "Not Started";
       case 1:
         return _i <= 5

@@ -96,11 +96,12 @@ class Slide11Datatypes extends StatelessWidget {
           ],
         ),
         child: FittedBox(
+          fit: BoxFit.fitHeight,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(35),
                 decoration: BoxDecoration(
                   color: color.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
@@ -114,20 +115,21 @@ class Slide11Datatypes extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 24),
-              Text(
-                typeName.toUpperCase(),
-                style: GoogleFonts.outfit(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w900,
-                  color: Colors.white,
-                ),
-              ),
+              //over design 
+              // const SizedBox(height: 24),
+              // Text(
+              //   typeName.toUpperCase(),
+              //   style: GoogleFonts.outfit(
+              //     fontSize: 28,
+              //     fontWeight: FontWeight.w900,
+              //     color: Colors.white,
+              //   ),
+              // ),
               const SizedBox(height: 16),
               Text(
                 "Click to Flip",
                 style: GoogleFonts.outfit(
-                  fontSize: 12,
+                  fontSize: 10,
                   color: AppTheme.textSecondary,
                   fontStyle: FontStyle.italic,
                 ),
@@ -259,11 +261,10 @@ class _FlipCardWidgetState extends State<FlipCardWidget>
           final transform = Matrix4.identity()
             ..setEntry(3, 2, 0.001) // perspective
             ..rotateY(_animation.value * pi);
-
           return Transform(
             transform: transform,
             alignment: Alignment.center,
-            child: _animation.value < 0.5
+            child: _animation.value < 0.55
                 ? widget.front
                 : Transform(
                     transform: Matrix4.identity()..rotateY(pi),

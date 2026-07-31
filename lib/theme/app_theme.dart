@@ -22,6 +22,7 @@ class AppTheme {
   static Color get bgColor => isDarkMode.value ? darkBg : lightBg;
   static Color get bgColorSecondary => isDarkMode.value ? darkBgSecondary : lightBgSecondary;
   static Color get cardBg => isDarkMode.value ? darkCardBg : lightCardBg;
+  static Color get codeBg => isDarkMode.value ? const Color(0xFF0F172A) : const Color(0xFFE2E8F0);
   static Color get textPrimary => isDarkMode.value ? darkTextPrimary : lightTextPrimary;
   static Color get textSecondary => isDarkMode.value ? darkTextSecondary : lightTextSecondary;
 

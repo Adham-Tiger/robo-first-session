@@ -4,7 +4,6 @@ import 'presentation/presentation_harness.dart';
 import 'slides/slides.dart';
 
 void main() {
-  
   runApp(const MyApp());
 }
 
@@ -154,35 +153,86 @@ class MyApp extends StatelessWidget {
             section: "Dart Basics",
             builder: const Slide27AsyncAwait(),
           ),
+          // --- UNIFIED OOP TOPIC (INTUITION -> APPLICATION PAIRS) ---
           SlideInfo(
-            title: "Section 3 Start",
-            section: "OOP Fundamentals",
-            builder: const Slide30DividerOOP(),
+            title: "Why OOP? (C++ Struct vs. Dart Class)",
+            section: "Object-Oriented Programming (OOP)",
+            builder: const SlideS202OOPPrinciples(),
           ),
           SlideInfo(
-            title: "Class vs. Object",
-            section: "OOP Fundamentals",
-            builder: const Slide31ClassVsObject(),
+            title: "Class vs. Memory Heap (Intuition)",
+            section: "Object-Oriented Programming (OOP)",
+            builder: const SlideS2_03ClassAndObjectConcept(),
           ),
           SlideInfo(
-            title: "Inheritance",
-            section: "OOP Fundamentals",
-            builder: const Slide32Inheritance(),
+            title: "Simulator: Class & Heap (Application)",
+            section: "Object-Oriented Programming (OOP)",
+            builder: const SlideS2_04ClassObjectSimulator(),
           ),
           SlideInfo(
-            title: "Polymorphism",
-            section: "OOP Fundamentals",
-            builder: const Slide33Polymorphism(),
+            title: "Constructors Intro (Intuition)",
+            section: "Object-Oriented Programming (OOP)",
+            builder: const SlideS205ConstructorsIntro(),
           ),
           SlideInfo(
-            title: "Abstraction",
-            section: "OOP Fundamentals",
-            builder: const Slide34Abstraction(),
+            title: "Parameterized & `this` (Intuition)",
+            section: "Object-Oriented Programming (OOP)",
+            builder: const SlideS206ParameterizedConstructors(),
           ),
           SlideInfo(
-            title: "Encapsulation",
-            section: "OOP Fundamentals",
-            builder: const Slide35Encapsulation(),
+            title: "Simulator: Constructor Lab (Application)",
+            section: "Object-Oriented Programming (OOP)",
+            builder: const SlideS2_07ConstructorLab(),
+          ),
+          SlideInfo(
+            title: "Named Constructors (Intuition)",
+            section: "Object-Oriented Programming (OOP)",
+            builder: const SlideS208NamedConstructorsConcept(),
+          ),
+          SlideInfo(
+            title: "Simulator: Named Constructors (Application)",
+            section: "Object-Oriented Programming (OOP)",
+            builder: const SlideS2_09NamedConstructorSimulator(),
+          ),
+          SlideInfo(
+            title: "Factory Constructors (Intuition)",
+            section: "Object-Oriented Programming (OOP)",
+            builder: const SlideS210FactoryConstructorsConcept(),
+          ),
+          SlideInfo(
+            title: "Simulator: Factory Caching (Application)",
+            section: "Object-Oriented Programming (OOP)",
+            builder: const SlideS2_11FactoryConstructorSimulator(),
+          ),
+          SlideInfo(
+            title: "Concrete Methods (Intuition)",
+            section: "Object-Oriented Programming (OOP)",
+            builder: const SlideS212ConcreteMethodsConcept(),
+          ),
+          SlideInfo(
+            title: "Simulator: Method Invocation (Application)",
+            section: "Object-Oriented Programming (OOP)",
+            builder: const SlideS2_13MethodInvocationSimulator(),
+          ),
+          SlideInfo(
+            title: "Upcasting vs Downcasting (Intuition)",
+            section: "Object-Oriented Programming (OOP)",
+            builder: const SlideS214CastingConcept(),
+          ),
+          SlideInfo(
+            title: "Simulator: Type Casting (Application)",
+            section: "Object-Oriented Programming (OOP)",
+            builder: const SlideS2_15CastingSimulator(),
+          ),
+          SlideInfo(
+            title: "Exception Handling (Intuition)",
+            section: "Object-Oriented Programming (OOP)",
+            builder: const SlideS216ExceptionHandlingConcept(),
+          ),
+          SlideInfo(
+            title: "Simulator: Exception Shield (Application)",
+            section: "Object-Oriented Programming (OOP)",
+            builder: const SlideS2_17ExceptionSimulator(),
           ),
           SlideInfo(
             title: "Game: Datatype Matcher",
