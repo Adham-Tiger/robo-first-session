@@ -36,6 +36,16 @@ class Slide36ThankYou extends StatelessWidget {
                 color: AppTheme.textPrimary,
               ),
             ).animate().fadeIn(duration: 800.ms).slideY(begin: 0.2),
+            const SizedBox(height: 30),
+            Text(
+              "Presented by Flutter Head : Shady Atef",
+              textAlign: TextAlign.center,
+              style: GoogleFonts.outfit(
+                fontSize: 24,
+                fontWeight: FontWeight.w600,
+                color: AppTheme.neonPurple,
+              ),
+            ).animate().fadeIn(delay: 300.ms, duration: 800.ms).slideY(begin: 0.2),
             const SizedBox(height: 50),
             Container(
                   padding: const EdgeInsets.symmetric(

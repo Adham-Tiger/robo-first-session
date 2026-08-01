@@ -74,6 +74,11 @@ class MyApp extends StatelessWidget {
             builder: const Slide11Datatypes(),
           ),
           SlideInfo(
+            title: "Game: Datatype Matcher",
+            section: "Interactive Challenges",
+            builder: const Slide28SortingGame(),
+          ),
+          SlideInfo(
             title: "Variable Declarations",
             section: "Dart Basics",
             builder: const Slide12Variables(),
@@ -153,6 +158,11 @@ class MyApp extends StatelessWidget {
             section: "Dart Basics",
             builder: const Slide27AsyncAwait(),
           ),
+          SlideInfo(
+            title: "Section 3 Start",
+            section: "Object-Oriented Programming (OOP)",
+            builder: const Slide26DividerOOP(),
+          ),
           // --- UNIFIED OOP TOPIC (INTUITION -> APPLICATION PAIRS) ---
           SlideInfo(
             title: "Why OOP? (C++ Struct vs. Dart Class)",
@@ -215,6 +225,11 @@ class MyApp extends StatelessWidget {
             builder: const SlideS2_13MethodInvocationSimulator(),
           ),
           SlideInfo(
+            title: "OOP Pillars (IPAE)",
+            section: "Object-Oriented Programming (OOP)",
+            builder: const SlideS213bOOPPillars(),
+          ),
+          SlideInfo(
             title: "Upcasting vs Downcasting (Intuition)",
             section: "Object-Oriented Programming (OOP)",
             builder: const SlideS214CastingConcept(),
@@ -233,11 +248,6 @@ class MyApp extends StatelessWidget {
             title: "Simulator: Exception Shield (Application)",
             section: "Object-Oriented Programming (OOP)",
             builder: const SlideS2_17ExceptionSimulator(),
-          ),
-          SlideInfo(
-            title: "Game: Datatype Matcher",
-            section: "Interactive Challenges",
-            builder: const Slide28SortingGame(),
           ),
           SlideInfo(
             title: "Interactive Quiz",

@@ -36,8 +36,8 @@ class Slide2Agenda extends StatelessWidget {
               const SizedBox(width: 24),
               _buildAgendaCard(
                 number: "03",
-                title: "Variables",
-                desc: "Declaring variables, memory allocation, and String methods.",
+                title: "OOP",
+                desc: "Classes, Objects, Constructors, and Memory.",
                 color: AppTheme.neonOrange,
                 index: 2,
               ),

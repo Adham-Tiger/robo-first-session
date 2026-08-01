@@ -204,11 +204,16 @@ class _Slide10StatementsState extends State<Slide10Statements> {
                                 style: TextStyle(color: Color(0xFF34D399)),
                               ),
                               TextSpan(
-                                text: _forgetSemicolon ? "\"" : "\";",
+                                text: _forgetSemicolon ? ")" : ");",
                                 style: TextStyle(
                                   color: _forgetSemicolon
                                       ? Colors.redAccent
-                                      : const Color(0xFF34D399),
+                                      : const Color.fromARGB(
+                                          255,
+                                          255,
+                                          255,
+                                          255,
+                                        ),
                                   decoration: _forgetSemicolon
                                       ? TextDecoration.underline
                                       : TextDecoration.none,
